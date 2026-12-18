@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const formData = new FormData(this);
 
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             const email = document.querySelector('#email').value;
             const password = document.querySelector('#password').value;
             const perfil = document.querySelector('#perfil').value;
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     if (document.querySelector("#formRecetPass")) {
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         let formRecetPass = document.querySelector("#formRecetPass");
         formRecetPass.onsubmit = function(e) {
             e.preventDefault();
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     //cambiar password
     if (document.querySelector("#formCambiarPass")) {
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         let formCambiarPass = document.querySelector("#formCambiarPass");
         formCambiarPass.onsubmit = function(e) {
             e.preventDefault();

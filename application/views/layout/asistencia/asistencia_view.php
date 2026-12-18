@@ -73,7 +73,7 @@ document.querySelectorAll('.marcarAsistencia').forEach(button => {
                 const idMateria = document.querySelector("#idMateria").value;
                 const idCurso = document.querySelector("#idCurso").value;
                 const semestre = document.querySelector("#semestre").value;
-                let base_url = 'http://localhost/Asistencia_estudiantil/marcar/asistencia';
+                let base_url = '/marcar/asistencia';
 
                 function showLoading() {
                     $('.loading-overlay').fadeIn();

@@ -60,7 +60,7 @@
 
     function vista(id) {
    
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'asistencias/marcar/' + id,

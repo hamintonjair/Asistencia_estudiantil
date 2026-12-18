@@ -23,7 +23,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'http://localhost/Asistencia_estudiantil/';
+$envBaseUrl = getenv('APP_BASE_URL');
+if ($envBaseUrl) {
+	$config['base_url'] = rtrim($envBaseUrl, '/') . '/';
+} elseif (isset($_SERVER['HTTP_HOST'])) {
+	$scheme = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+		|| (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+		? 'https' : 'http';
+	$config['base_url'] = $scheme . '://' . $_SERVER['HTTP_HOST'] . '/';
+} else {
+	$config['base_url'] = 'http://localhost/Asistencia_estudiantil/';
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -394,7 +404,7 @@ $configig['sess_samesite'] = 'Lax';
 $config['sess_expiration'] = 7200;
 $config['sess_match_useragent'] = TRUE; // Si es TRUE, verifica el agente de usuario al validar la cookie de sesión
 
-// $config['sess_save_path'] = NULL;
+// $config['sess_save_path'] = sys_get_temp_dir();
 $config['sess_save_path'] = sys_get_temp_dir();
 $config['sess_match_ip'] = FALSE;
 $config['sess_time_to_update'] = 300;

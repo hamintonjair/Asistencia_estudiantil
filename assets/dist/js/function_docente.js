@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function() {
             function hideLoading() {
                 $('.loading-overlay').fadeOut();
             }
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             const nombre = document.querySelector('#nombre').value;
             const apellidos = document.querySelector('#apellidos').value;
             const cedula = document.querySelector('#cedula').value;
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function() {
             function hideLoading() {
                 $('.loading-overlay').fadeOut();
             }
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             const nombre = document.querySelector('#nombre').value;
             const apellidos = document.querySelector('#apellidos').value;
             const cedula = document.querySelector('#cedula').value;
@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function() {
 let dataTableD;
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableD = $('#tableDocentes').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -226,7 +226,7 @@ function editarDocente(id) {
     document.querySelector('#btnText').innerHTML = "Actualizar";
     document.querySelector('#titleModal').innerHTML = "Actualizar docente";
     document.querySelector('#frmdocentes').reset();
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'Docentes/editar/' + id,
@@ -251,7 +251,7 @@ function editarDocente(id) {
 }
 //eliminar materias
 function eliminarDocente(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -313,7 +313,7 @@ function eliminarDocente(id) {
 //mas informacion del alumno
 
 function verDetalleD(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         type: 'POST',
@@ -363,7 +363,7 @@ function verDetalleD(id) {
 
 //mas detalles
 function detallesD() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const id = document.querySelector('#id').value;
 
     $.ajax({
@@ -408,7 +408,7 @@ function openModalDocentes() {
 let dataTableJ;
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableJ = $('#tableJefe').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -479,7 +479,7 @@ function editarJefe(id) {
     document.querySelector('#btnText').innerHTML = "Actualizar";
     document.querySelector('#titleModal').innerHTML = "Actualizar jefe de programa";
     document.querySelector('#frmjefe').reset();
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'Docentes/editar/' + id,
@@ -505,7 +505,7 @@ function editarJefe(id) {
 }
 //eliminar materias
 function eliminarJefe(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -584,7 +584,7 @@ function filtrarCedulaD() {
 }
 //buscar por cedula
 function buscarCedulaD() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     const select = $("#cedulaD");
     const ced = select.val();

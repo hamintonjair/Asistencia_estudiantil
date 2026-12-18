@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
             e.preventDefault();
             const formData = new FormData(this);
 
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             const materia = document.querySelector('#materia').value;
             if (materia == "") {
 
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function() {
 let dataTable;
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTable = $('#tableMaterias').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -125,7 +125,7 @@ function editarMateria(id) {
     document.querySelector('#btnText').innerHTML = "Actualizar";
     document.querySelector('#titleModal').innerHTML = "Actualizar programa";
     document.querySelector('#frmmaterias').reset();
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'Programas/editar/' + id,
@@ -145,7 +145,7 @@ function editarMateria(id) {
 }
 //eliminar materias
 function eliminarMateria(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -216,44 +216,44 @@ function openModal() {
 
 //vista asignar materia a docentes
 function openAsignar() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "programas/vistaAsignar";
 }
 
 //volver
 function openModalVolverP() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "ir/a/programas";
 }
 //ir Asistencias
 function openModalAsistencias() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "asistencias/asistenciasMarcadas";
 }
 
 function openModalVolver() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "habilitar/asistencias";
 }
 
 function openModalVolverD() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "ir/a/docentes";
 }
 
 function openModalAsistenciasA() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "asistencias/asistenciasMarcadasA";
 }
 
 function openModalVolverA() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "asistencia/curso";
 }
 let dataTableAsignar;
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableAsignar = $('#tableAsignar').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", function() {
             e.preventDefault();
             const formData = new FormData(this);
             $("#id_docentes").removeAttr('disabled');
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             const id_materia = document.querySelector('#id_materia').value;
             const id_docentes = document.querySelector('#id_docentes').value;
             const idCurso = document.querySelector('#idCurso').value;
@@ -397,7 +397,7 @@ function editarAsignado(id) {
     document.querySelector('#btnText').innerHTML = "Actualizar";
     document.querySelector('#titleModal').innerHTML = "Actualizar programa a docente";
     document.querySelector('#frmAsignar').reset();
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'Programas/editarAsignacion/' + id,
@@ -418,7 +418,7 @@ function editarAsignado(id) {
 }
 //eliminar asignacion
 function eliminarAsignado(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -490,13 +490,13 @@ function openCurso() {
 //e
 //vista curso
 function openCursos() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     window.location = base_url + "programas/cursos_";
 }
 let dataTableC;
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableC = $('#tableCurso').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -564,7 +564,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 e.preventDefault();
                 const formData = new FormData(this);
 
-                let base_url = 'http://localhost/Asistencia_estudiantil/';
+                let base_url = '/';
                 const curso = document.querySelector('#curso').value;
                 if (curso == "") {
 
@@ -621,7 +621,7 @@ function editarCurso(id) {
     document.querySelector('#btnText').innerHTML = "Actualizar";
     document.querySelector('#titleModal').innerHTML = "Actualizar curso o asignatura";
     document.querySelector('#frmcurso').reset();
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'Programas/editarCurso/' + id,
@@ -640,7 +640,7 @@ function editarCurso(id) {
 }
 //eliminar asignacion
 function eliminarCurso(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -784,7 +784,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 function deshabilitarAsistencia() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     // Función para mostrar el indicador de carga
     function showLoading() {
@@ -852,7 +852,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 function hideLoading() {
                     $('.loading-overlay').fadeOut();
                 }
-                let base_url = 'http://localhost/Asistencia_estudiantil/';
+                let base_url = '/';
 
                 const id_materia = document.querySelector('#id_materia').value;
                 const idCurso = document.querySelector('#idCurso').value;
@@ -913,7 +913,7 @@ document.addEventListener("DOMContentLoaded", function() {
 //asistencias alumbos por cursos
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableAsignar = $('#tableAsistencias').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -980,7 +980,7 @@ document.addEventListener("DOMContentLoaded", function() {
     //asistencias marcadas
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableAsignar = $('#tableAsistenciasM').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -1058,7 +1058,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 e.preventDefault();
                 const formData = new FormData(this);
 
-                let base_url = 'http://localhost/Asistencia_estudiantil/';
+                let base_url = '/';
                 const titulo = document.querySelector('#titulo').value;
                 const contenido = document.querySelector('#titulo').value;
                 const color = document.querySelector('#color').value;
@@ -1119,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const idCurso = $(this).val();
         $('#notasContainer').empty();
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         $.ajax({
             type: 'GET',
             url: base_url + 'Dashboard/obtenerNotas/' + idCurso,
@@ -1145,7 +1145,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     $('.btn-eliminar').click(function() {
                         const idCurso = $(this).data('id');
-                        let base_url = 'http://localhost/Asistencia_estudiantil/';
+                        let base_url = '/';
                         const swalWithBootstrapButtons = Swal.mixin({
                             customClass: {
                                 confirmButton: 'btn btn-success',
@@ -1223,7 +1223,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const idCurso = $(this).val();
         $('#notasContainerr').empty();
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         $.ajax({
             type: 'GET',
             url: base_url + 'Dashboard/obtenerNotas/' + idCurso,
@@ -1249,7 +1249,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     $('.btn-eliminar').click(function() {
                         const idCurso = $(this).data('id');
-                        let base_url = 'http://localhost/Asistencia_estudiantil/';
+                        let base_url = '/';
                         const swalWithBootstrapButtons = Swal.mixin({
                             customClass: {
                                 confirmButton: 'btn btn-success',
@@ -1326,7 +1326,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const idCurso = $(this).val();
         $('#notasContainerJ').empty();
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         $.ajax({
             type: 'GET',
             url: base_url + 'Dashboard/obtenerNotas/' + idCurso,
@@ -1352,7 +1352,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     $('.btn-eliminar').click(function() {
                         const idCurso = $(this).data('id');
-                        let base_url = 'http://localhost/Asistencia_estudiantil/';
+                        let base_url = '/';
                         const swalWithBootstrapButtons = Swal.mixin({
                             customClass: {
                                 confirmButton: 'btn btn-success',
@@ -1429,7 +1429,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const idCurso = $(this).val();
             $('#notasContainerA').empty();
 
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             $.ajax({
                 type: 'GET',
                 url: base_url + 'Dashboard/obtenerNotas/' + idCurso,
@@ -1455,7 +1455,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                         $('.btn-eliminar').click(function() {
                             const idCurso = $(this).data('id');
-                            let base_url = 'http://localhost/Asistencia_estudiantil/';
+                            let base_url = '/';
                             const swalWithBootstrapButtons = Swal.mixin({
                                 customClass: {
                                     confirmButton: 'btn btn-success',
@@ -1531,7 +1531,7 @@ $(document).ready(function() {
     $(".btnEliminarNota").click(function() {
         var notaItem = $(this).closest(".nota-item");
         var notaId = notaItem.data("id");
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         const swalWithBootstrapButtons = Swal.mixin({
             customClass: {
                 confirmButton: 'btn btn-success',

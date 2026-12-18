@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 e.preventDefault();
                 const formData = new FormData(this);
 
-                let base_url = 'http://localhost/Asistencia_estudiantil/';
+                let base_url = '/';
                 const latitud = document.querySelector('#latitud').value;
                 const longitud = document.querySelector('#longitud').value;
 

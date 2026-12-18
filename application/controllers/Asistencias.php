@@ -7,7 +7,7 @@ class Asistencias extends CI_Controller {
        
         session_start();
         if(empty($_SESSION['activo'])){
-            echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/login"</script>';				
+            echo '<script>window.location.href="/login"</script>';				
         }
         parent:: __construct();
         $this->load->model('DashboardModel');
@@ -183,7 +183,7 @@ class Asistencias extends CI_Controller {
         } else {
             // La cookie no está presente o ha expirado.
             // Puedes redireccionar a la página de inicio de sesión o mostrar un mensaje de que la sesión ha expirado.
-            echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/login"</script>';				
+            echo '<script>window.location.href="/login"</script>';				
 
         }
         
@@ -229,10 +229,10 @@ class Asistencias extends CI_Controller {
                 $this->load->view('layout/template/footer');
              
              }else {
-                    echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/asistencia/curso"</script>';
+                    echo '<script>window.location.href="/asistencia/curso"</script>';
             }            
         } else {
-              echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/asistencia/curso"</script>';
+              echo '<script>window.location.href="/asistencia/curso"</script>';
         }
     }
     //accion marcar

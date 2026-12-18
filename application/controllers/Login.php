@@ -7,7 +7,7 @@ class Login extends CI_Controller {
 
         session_start();
         if(isset($_SESSION['activo'])){
-            echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/dashboard/administracion"</script>';				
+            echo '<script>window.location.href="/dashboard/administracion"</script>';				
         }
         parent::__construct();
         $this->load->model('LoginModel');
@@ -64,7 +64,7 @@ class Login extends CI_Controller {
     public function logout(){
   
         session_destroy();
-        redirect("http://localhost/Asistencia_estudiantil/login");
+        redirect("/login");
     }
     //reseteando el password
     public function resetPass()
@@ -102,7 +102,7 @@ class Login extends CI_Controller {
                 'asunto'        =>'Recuperar cuenta',
                 'url_recovery'  => $url_recovery,
                 'empresa'       =>'Uniclaretiana',
-                'web_empresa'   =>'http://localhost/Asistencia_estudiantil/login',
+                'web_empresa'   =>'/login',
               );         
 
               if($resultadoUpdate){
@@ -135,7 +135,7 @@ class Login extends CI_Controller {
  
        if(empty($params) || empty($params1)){
         
-           echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/login"</script>';			
+           echo '<script>window.location.href="/login"</script>';			
        }
        else
        {
@@ -154,7 +154,7 @@ class Login extends CI_Controller {
             $id = $datos->idDocente;  
           };
          if(empty($datos)){         
-           echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/login"</script>';			
+           echo '<script>window.location.href="/login"</script>';			
          }
          else
          {           

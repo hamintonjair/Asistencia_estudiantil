@@ -7,7 +7,7 @@ class Alumnos extends CI_Controller {
        
         session_start();
         if(empty($_SESSION['activo'])){
-            echo '<script>window.location.href="http://localhost/Asistencia_estudiantil/login"</script>';				
+            echo '<script>window.location.href="/login"</script>';				
         }
         parent:: __construct();
         $this->load->model('MateriasModel');

@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
             e.preventDefault();
             const formData = new FormData(this);
 
-            let base_url = 'http://localhost/Asistencia_estudiantil/';
+            let base_url = '/';
             const nombre = document.querySelector('#nombre').value;
             const apellidos = document.querySelector('#apellidos').value;
             const cedula = document.querySelector('#cedula').value;
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function() {
 let dataTableA;
 document.addEventListener("DOMContentLoaded", function() {
 
-        let base_url = 'http://localhost/Asistencia_estudiantil/';
+        let base_url = '/';
         dataTableA = $('#tableAlumnos').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -155,7 +155,7 @@ function editarAlumno(id) {
     document.querySelector('#btnText').innerHTML = "Actualizar";
     document.querySelector('#titleModal').innerHTML = "Actualizar estudiante";
     document.querySelector('#frmalumno').reset();
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         url: base_url + 'Alumnos/editar/' + id,
@@ -183,7 +183,7 @@ function editarAlumno(id) {
 }
 //eliminar materias
 function eliminarAlumno(id) {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const swalWithBootstrapButtons = Swal.mixin({
         customClass: {
             confirmButton: 'btn btn-success',
@@ -244,7 +244,7 @@ function eliminarAlumno(id) {
 //mas informacion del alumno
 function verDetalle(id) {
 
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     $.ajax({
         type: 'POST',
@@ -280,7 +280,7 @@ function verDetalle(id) {
 //mas informacion del alumno
 function detallesA() {
 
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
     const cedula = document.querySelector('#cedula').value;
 
     $.ajax({
@@ -319,7 +319,7 @@ function detallesA() {
 }
 //actualizar perfil
 function actualizarPerfil() {
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     const id = document.querySelector('#id').value;
     const telefono = document.querySelector('#telefono').value;
@@ -371,7 +371,7 @@ function actualizarPerfil() {
 //buscar por cedula
 function buscarCedula() {
 
-    let base_url = 'http://localhost/Asistencia_estudiantil/';
+    let base_url = '/';
 
     const select = $("#cedulaA");
     const ced = select.val();
