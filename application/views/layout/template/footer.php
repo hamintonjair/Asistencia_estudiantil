@@ -1,7 +1,7 @@
 
   <!-- Main Footer -->
   <footer class="main-footer">
-    <strong>Copyright &copy; 2023-2030 <a href="http://www.jojama.shop" target="_blank">My Site</a>.</strong>
+    <strong>Copyright &copy; <?php echo date("Y"); ?> Todos los derechos reservados • <a href="https://developer-jojama.onrender.com" target="_blank" rel="noopener noreferrer">Developer Jojama — Visite mi página web</a>.</strong>
     All rights reserved.
     <div class="float-right d-none d-sm-inline-block">
       <b>Version</b> 1.0

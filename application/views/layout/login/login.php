@@ -79,6 +79,10 @@
             </div>
             <!-- /.login-card-body -->
         </div>
+        <div class="text-center mt-3" style="font-size:12px;color:#6c757d;">
+            Copyright &copy; <?php echo date("Y"); ?> Todos los derechos reservados •
+            <a href="https://developer-jojama.onrender.com" target="_blank" rel="noopener noreferrer"><strong>Developer Jojama — Visite mi página web</strong></a>
+        </div>
     </div>
     <!-- /.login-box -->
 
