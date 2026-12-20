@@ -224,7 +224,7 @@ class MateriasModel extends CI_Model {
             $this->db->where("a.idDocente", 'd.id');
         }
         if($_SESSION['rol'] == 'Docente'){
-            $this->db->select("a.idCurso, c.curso");
+            $this->db->select("a.idCurso, c.curso, a.semestre, a.idMateria");
             $this->db->from("asignar_materias a");
             $this->db->join("cursos c", "a.idCurso = c.id" );
             $this->db->where("a.idDocente",$id_docentes);

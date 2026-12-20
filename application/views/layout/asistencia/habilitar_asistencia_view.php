@@ -63,7 +63,10 @@
                                         <select class="form-control" id="idCurso" name="idCurso">
                                             <option selected="selected">Seleccionar..</option>
                                             <?php foreach ($curs as $row){ ?>
-                                            <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?>
+                                            <option value="<?php echo $row->idCurso; ?>"
+                                                data-semestre="<?php echo isset($row->semestre) ? htmlspecialchars($row->semestre, ENT_QUOTES, 'UTF-8') : ''; ?>"
+                                                data-materia="<?php echo isset($row->idMateria) ? htmlspecialchars($row->idMateria, ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                                <?php echo $row->curso; ?>
                                             </option>
                                             <?php }; ?>
                                         </select>
@@ -107,6 +110,32 @@
     <div class="loading-spinner"></div>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var selCurso = document.getElementById('idCurso');
+    var selSemestre = document.getElementById('semestre');
+    var selMateria = document.getElementById('id_materia');
+    if (!selCurso) return;
+
+    selCurso.addEventListener('change', function() {
+        var opt = selCurso.options[selCurso.selectedIndex];
+        if (!opt) return;
+        var sem = opt.getAttribute('data-semestre');
+        var mat = opt.getAttribute('data-materia');
+
+        if (selSemestre) {
+            if (sem && sem !== '') {
+                selSemestre.value = sem;
+            } else {
+                selSemestre.value = 'Seleccionar..';
+            }
+        }
+        if (selMateria && mat && mat !== '') {
+            selMateria.value = mat;
+        }
+    });
+});
+</script>
 <style>
 .center {
     display: flex;
