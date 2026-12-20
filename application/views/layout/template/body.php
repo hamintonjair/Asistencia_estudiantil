@@ -447,7 +447,9 @@ document.addEventListener("DOMContentLoaded", function() {
         }]
     };
 
-    const ctx = document.getElementById("graficaPorcentual").getContext("2d");
+    const canvasEl = document.getElementById("graficaPorcentual");
+    if (!canvasEl) return;
+    const ctx = canvasEl.getContext("2d");
 
     const graficaPorcentual = new Chart(ctx, {
         type: "bar",
