@@ -42,32 +42,41 @@
       </li>     
     </ul>
     <!-- Right navbar links -->
+    <?php
+      if (!isset($suma) || !isset($docentes) || !isset($alumnos) || !isset($programas) || !isset($cursos)) {
+        $CI =& get_instance();
+        $CI->load->model('DashboardModel');
+        $docentes  = isset($docentes)  ? $docentes  : $CI->DashboardModel->contarDocentes();
+        $alumnos   = isset($alumnos)   ? $alumnos   : $CI->DashboardModel->contarAlumnos();
+        $cursos    = isset($cursos)    ? $cursos    : $CI->DashboardModel->contarCursos();
+        $programas = isset($programas) ? $programas : $CI->DashboardModel->contarProgramas();
+        $suma      = $docentes + $alumnos + $cursos + $programas;
+      }
+    ?>
     <ul class="navbar-nav ml-auto">
       <!-- Notifications Dropdown Menu -->
       <li class="nav-item dropdown">
         <a class="nav-link" data-toggle="dropdown" href="#">
           <i class="far fa-bell"></i>
-          <span class="badge badge-warning navbar-badge"><?php echo $suma ?></span>
+          <span class="badge badge-warning navbar-badge"><?php echo $suma; ?></span>
         </a>
         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-          <span class="dropdown-item dropdown-header"> <?php echo $suma ?> Notificación</span>         
+          <span class="dropdown-item dropdown-header"><?php echo $suma; ?> Registros</span>
           <div class="dropdown-divider"></div>
           <a href="#" class="dropdown-item">
-          <a href="#" class="dropdown-item">
-            <i class="fas fa-users mr-2"></i> <?php echo $docentes ?> Docentes
+            <i class="fas fa-users mr-2"></i> <?php echo $docentes; ?> Docentes
           </a>
           <a href="#" class="dropdown-item">
-            <i class="fas fa-users mr-2"></i> <?php echo $alumnos ?> Alumnos</span>
+            <i class="fas fa-users mr-2"></i> <?php echo $alumnos; ?> Alumnos
           </a>
           <a href="#" class="dropdown-item">
-            <i class="fas fa-book mr-2"></i> <?php echo $programas ?> Programas
+            <i class="fas fa-book mr-2"></i> <?php echo $programas; ?> Programas
           </a>
           <a href="#" class="dropdown-item">
-            <i class="fas fa-book mr-2"></i> <?php echo $cursos ?> Cursos
+            <i class="fas fa-book mr-2"></i> <?php echo $cursos; ?> Cursos
           </a>
-          </a>
-         
-      </li>    
+        </div>
+      </li>
     </ul>
   </nav>
   <!-- /.navbar -->
