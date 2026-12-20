@@ -287,8 +287,11 @@ class Asistencias extends CI_Controller {
                 $msg = array('ok' => false, 'post' => 'No puedes marcar la asistencia de otro estudiante.');
             }      
         } else {
-            $distRedondeada = round($distanciaMetros);
-            $msg = array('ok' => false, 'post' => 'Solo puedes marcar asistencia dentro del plantel educativo (estás a ' . $distRedondeada . ' m del punto configurado).');
+            $distRedondeada = number_format(round($distanciaMetros), 0, ',', '.');
+            $msg = array(
+                'ok' => false,
+                'post' => 'Solo puedes marcar asistencia dentro del plantel educativo (estás a ' . $distRedondeada . ' m. Dispositivo: ' . round($lat, 5) . ', ' . round($lng, 5) . ' | Plantel: ' . round($lat_deseada, 5) . ', ' . round($lng_deseada, 5) . ').'
+            );
         }
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode($msg, JSON_UNESCAPED_UNICODE);
