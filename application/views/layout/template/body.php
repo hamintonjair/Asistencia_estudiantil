@@ -219,8 +219,8 @@
                                           <option selected="selected">Seleccionar..</option>
                                           <?php foreach ($curso as $row){ ?>
                                           <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?></option>
-                                          <option value="Jefe">Jefe de programa</option>
                                           <?php }; ?>
+                                          <option value="Jefe">Jefe de programa</option>
                                       </select>
                                   </div>
                                   <div class="form-group">
