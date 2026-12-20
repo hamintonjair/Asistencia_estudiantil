@@ -39,8 +39,18 @@
 
                                     <td><?php echo $estudent->nombre; ?>
                                         <?php echo $estudent->apellidos; ?></td>
-                                    <td style=" text-align: center;"><button class="marcarAsistencia btb btn-success"
-                                            data-id="<?php echo $estudent->cedula; ?>">Marcar</button></td>
+                                    <td style=" text-align: center;">
+                                        <?php if (!empty($estudent->ya_marco)): ?>
+                                            <button type="button" class="btn btn-secondary btn-sm" disabled style="cursor:not-allowed;opacity:0.7;">
+                                                <i class="fas fa-check mr-1"></i>Asistencia marcada
+                                            </button>
+                                        <?php else: ?>
+                                            <button type="button" class="marcarAsistencia btn btn-success btn-sm"
+                                                data-id="<?php echo $estudent->cedula; ?>">
+                                                <i class="fas fa-user-check mr-1"></i>Marcar
+                                            </button>
+                                        <?php endif; ?>
+                                    </td>
                                 </tr>
                                 <?php endforeach; ?>
                             </table>
@@ -111,6 +121,14 @@ document.querySelectorAll('.marcarAsistencia').forEach(button => {
                     $('.loading-overlay').fadeOut();
                     if (this.status === 200) {
                         const resp = JSON.parse(this.responseText);
+                        if (resp.ok) {
+                            button.disabled = true;
+                            button.classList.remove('btn-success');
+                            button.classList.add('btn-secondary');
+                            button.style.cursor = 'not-allowed';
+                            button.style.opacity = '0.7';
+                            button.innerHTML = '<i class="fas fa-check mr-1"></i>Asistencia marcada';
+                        }
                         Swal.fire({
                             position: 'top-end',
                             icon: resp.ok ? 'success' : 'error',

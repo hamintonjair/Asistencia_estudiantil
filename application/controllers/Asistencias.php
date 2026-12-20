@@ -212,10 +212,26 @@ class Asistencias extends CI_Controller {
     //vista marcar asistencia
     public function asistenciasHabilitada($idCurso) {
 
-        $data['estudiantes'] = $this->AlumnosModel->getProgramas($idCurso);      
-        if (!empty($data)) {
-    
-             if (!empty($this->AsistenciasModel->getCursoHabilitado($idCurso))){
+        $estudiantes = $this->AlumnosModel->getProgramas($idCurso);
+        if (!empty($estudiantes)) {
+            if (!empty($this->AsistenciasModel->getCursoHabilitado($idCurso))){
+                date_default_timezone_set('America/Bogota');
+                $hoy = date('Y-m-d');
+                $marcados = $this->db->select('idAlumno')
+                    ->from('asistencias')
+                    ->where('idCurso', intval($idCurso))
+                    ->where('DATE(fecha_registro)', $hoy)
+                    ->where('asistencia', 'registrada')
+                    ->get()
+                    ->result();
+                $idsMarcados = array();
+                foreach ($marcados as $m) {
+                    $idsMarcados[intval($m->idAlumno)] = true;
+                }
+                foreach ($estudiantes as $est) {
+                    $est->ya_marco = isset($idsMarcados[intval($est->id)]);
+                }
+                $data['estudiantes'] = $estudiantes;
                 $data['docentes'] = $this->DashboardModel->contarDocentes();
                 $data['alumnos'] = $this->DashboardModel->contarAlumnos();
                 $data['cursos'] = $this->DashboardModel->contarCursos();
