@@ -351,6 +351,95 @@
         <?php } ?>
       </div>
 
+      <!-- Matriz clara: ¿Cómo funcionan las Notas para cada rol? -->
+      <div class="card card-outline card-info mt-4 manual-step-card" data-search="notas personales publicas admin jefe docente estudiante visibilidad publicar ver">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-sticky-note text-info mr-2"></i>¿Cómo funcionan las Notas para cada rol?</h3>
+        </div>
+        <div class="card-body">
+          <p class="text-secondary mb-3" style="font-size:13.5px;">
+            Las notas del Dashboard funcionan como un tablero de recordatorios personales y mensajería segmentada por jerarquía y curso. Así opera la visibilidad para cada perfil:
+          </p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm mb-0">
+              <thead>
+                <tr>
+                  <th style="width:16%;">Rol</th>
+                  <th style="width:42%;">¿Qué notas puede crear / publicar?</th>
+                  <th style="width:42%;">¿Qué notas públicas puede ver?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="<?= $rolSeleccionado === 'Admin' ? 'table-primary' : ''; ?>">
+                  <td><strong><i class="fas fa-user-shield text-primary mr-1"></i>Administrador</strong></td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li><strong>Personal:</strong> solo la ve el Administrador.</li>
+                      <li><strong>Pública (Jefe de programas):</strong> la ven todos los Jefes de Programa.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li>Sus propias <strong>Notas personales</strong>.</li>
+                      <li>Las notas enviadas por los <strong>Jefes de Programa</strong> dirigidas a <em>Administración</em>.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="<?= $rolSeleccionado === 'Jefe' ? 'table-info' : ''; ?>">
+                  <td><strong><i class="fas fa-user-tie text-info mr-1"></i>Jefe de Programa</strong></td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li><strong>Personal:</strong> solo la ve el Jefe.</li>
+                      <li><strong>Pública (Docentes):</strong> solo la ven los <strong>docentes asignados a su programa</strong>.</li>
+                      <li><strong>Administración:</strong> la ve únicamente el <strong>Administrador</strong>.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li>Sus propias <strong>Notas personales</strong>.</li>
+                      <li>Notas enviadas por <strong>sus docentes</strong> (aisladas a su programa, sin duplicados).</li>
+                      <li>Notas enviadas por <strong>Administración</strong>.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="<?= $rolSeleccionado === 'Docente' ? 'table-success' : ''; ?>">
+                  <td><strong><i class="fas fa-chalkboard-teacher text-success mr-1"></i>Docente</strong></td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li><strong>Personal:</strong> solo la ve el Docente.</li>
+                      <li><strong>Pública a un Curso:</strong> solo la ven los <strong>estudiantes matriculados en ese curso</strong>.</li>
+                      <li><strong>Pública a Jefe de programa:</strong> solo la ve el <strong>Jefe de su programa</strong>.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li>Sus propias <strong>Notas personales</strong>.</li>
+                      <li>Notas públicas de <strong>cada curso</strong> que dicta (seleccionando el curso).</li>
+                      <li>Notas públicas enviadas por <strong>su(s) Jefe(s) de programa</strong>.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="<?= $rolSeleccionado === 'Estudiante' ? 'table-warning' : ''; ?>">
+                  <td><strong><i class="fas fa-user-graduate text-warning mr-1"></i>Estudiante</strong></td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li><strong>Personal (por curso):</strong> solo la ve el propio Estudiante.</li>
+                      <li><strong>Pública (a un curso):</strong> la ven los <strong>compañeros y el docente de ese curso</strong>.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul class="mb-0 pl-3">
+                      <li>Sus propias <strong>Notas personales</strong>.</li>
+                      <li>Las <strong>Notas públicas</strong> del curso que seleccione (publicadas por su docente o compañeros del mismo curso).</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- Preguntas Frecuentes (FAQ) -->
       <?php if (!empty($guia['faqs'])) { ?>
       <div class="card card-outline card-secondary mt-4">
