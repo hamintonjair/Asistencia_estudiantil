@@ -360,9 +360,11 @@ document.addEventListener("DOMContentLoaded", function() {
                                 timer: 2200
                             })
                             $('#modalAsignar').modal('hide');
-                            setTimeout(function() {
-                                dataTableAsignar.ajax.reload();
-                            }, 2000);
+                            if ($.fn.DataTable.isDataTable('#tableAsignar')) {
+                                $('#tableAsignar').DataTable().ajax.reload(null, false);
+                            } else if (dataTableAsignar && dataTableAsignar.ajax) {
+                                dataTableAsignar.ajax.reload(null, false);
+                            }
                         } else {
                             Swal.fire({
                                 position: 'top-end',
@@ -911,10 +913,11 @@ document.addEventListener("DOMContentLoaded", function() {
     }) // Espera 30 segundos y luego elimina la cookie.
 
 //asistencias alumbos por cursos
+let dataTableAsistencias;
 document.addEventListener("DOMContentLoaded", function() {
-
+        if (!$('#tableAsistencias').length) return;
         let base_url = '/';
-        dataTableAsignar = $('#tableAsistencias').DataTable({
+        dataTableAsistencias = $('#tableAsistencias').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
             "ajax": {
@@ -978,10 +981,11 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     })
     //asistencias marcadas
+let dataTableAsistenciasM;
 document.addEventListener("DOMContentLoaded", function() {
-
+        if (!$('#tableAsistenciasM').length) return;
         let base_url = '/';
-        dataTableAsignar = $('#tableAsistenciasM').DataTable({
+        dataTableAsistenciasM = $('#tableAsistenciasM').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
             "ajax": {
