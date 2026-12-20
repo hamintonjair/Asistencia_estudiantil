@@ -68,6 +68,14 @@
               </p>
             </a>
           </li>
+          <li class="nav-item">
+            <a href="<?php echo base_url(); ?>configuracion/correo" class="nav-link">
+              <i class="nav-icon fas fa-envelope-open-text"></i>
+              <p>
+                Configuración de Correo
+              </p>
+            </a>
+          </li>
           <?php }; ?>
           
           <?php if($_SESSION['rol'] == "Jefe"){; ?>

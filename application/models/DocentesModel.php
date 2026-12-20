@@ -172,130 +172,50 @@ class DocentesModel extends CI_Model {
         return $this->db->affected_rows();
     }
 
-    //email
-    public function sendEmail($data,$template)
-    {      
-        $asunto = $data['asunto'];
-        $emailDestino = $data['email'];
-        $usuario = $data['nombreUsuario'];      
-  
-       try {    
-            $config = array(
-                'protocol' => 'smtp',
-                'smtp_host' => 'smtp.gmail.com',
-                'smtp_user' => 'hamintonjair@gmail.com', //Su Correo de Gmail Aqui
-                'smtp_pass' => 'eorjdlcmzvzufiuw', // Su Password de Gmail aqui
-                'smtp_port' => '465',
-                'smtp_crypto' =>'ssl',
-                'mailtype' => 'html',
-                'wordwrap' => TRUE,
-                'charset' => 'utf-8'
-                );
-                $this->load->library('email', $config);
-                $this->email->set_newline("\r\n");
+    //email (usa configuración dinámica de CorreoModel: Brevo API / Resend API / SMTP)
+    public function sendEmail($data, $template)
+    {
+        $asunto = isset($data['asunto']) ? $data['asunto'] : 'Notificación';
+        $emailDestino = isset($data['email']) ? $data['email'] : '';
+        $usuario = isset($data['nombreUsuario']) ? $data['nombreUsuario'] : $emailDestino;
 
-                ob_start();
-                $this->load->view('layout/email/'.$template.'.php', $data);
-                $mensaje = ob_get_clean();
-                $this->email->from("no-reply@miuniclaretiana.edu.co", "Sistema de asistencias Uniclaretiana");
-                $this->email->subject( $asunto);
-                $this->email->message($mensaje);
-                $this->email->to($emailDestino,$usuario);                                     
-                if($respuesta = $this->email->send()){
-                    return $respuesta;
-                }else {
-                 return false;
-                }   
-                
-        } catch (Exception $e) {
-                    return false;
-        }
-              
-        
-    }  
-    //envio de ausencias
-    public function sendEmailAusencia($to, $subject, $message) {
-            
-       try {    
-        $config = array(
-            'protocol' => 'smtp',
-            'smtp_host' => 'smtp.gmail.com',
-            'smtp_user' => 'hamintonjair@gmail.com', //Su Correo de Gmail Aqui
-            'smtp_pass' => 'eorjdlcmzvzufiuw', // Su Password de Gmail aqui
-            'smtp_port' => '465',
-            'smtp_crypto' =>'ssl',
-            'mailtype' => 'html',
-            'wordwrap' => TRUE,
-            'charset' => 'utf-8'
-            );
-            $messageWithLogo = '
-            <html>
-            <head></head>
-            <body>
-                <img src="https://www.ecci.edu.co/wp-content/uploads/2022/07/Res_Rectoral_02_2022__BANNER-e1664286000597.png" alt="Logotipo">
-                ' . $message . '
-            </body>
-            </html>
-        ';
-    
-            $this->load->library('email', $config);
-            $this->email->set_newline("\r\n");
+        if ($emailDestino === '') return false;
+
+        try {
+            $this->load->model('CorreoModel');
             ob_start();
+            $this->load->view('layout/email/' . $template . '.php', $data);
             $mensaje = ob_get_clean();
-            $this->email->from("no-reply@miuniclaretiana.edu.co", "Sistema de asistencias Uniclaretiana");
-            $this->email->subject( $subject);
-            $this->email->message($messageWithLogo);
-            $this->email->to($to);                                     
-            if($respuesta = $this->email->send()){
-                return $respuesta;
-            }else {
-             return false;
-            }   
-            
-    } catch (Exception $e) {
-                return false;
-    }
-    }
-    //envio de email cambio d eocngtraseña
-    public function sendEmailUpdate($data,$template)
-    {      
-        $asunto = $data['asunto'];
-        $emailDestino = $data['email'];
-        $usuario = $data['nombreUsuario'];      
-  
-       try {    
-            $config = array(
-                'protocol' => 'smtp',
-                'smtp_host' => 'smtp.gmail.com',
-                'smtp_user' => 'hamintonjair@gmail.com', //Su Correo de Gmail Aqui
-                'smtp_pass' => 'eorjdlcmzvzufiuw', // Su Password de Gmail aqui
-                'smtp_port' => '465',
-                'smtp_crypto' =>'ssl',
-                'mailtype' => 'html',
-                'wordwrap' => TRUE,
-                'charset' => 'utf-8'
-                );
-                $this->load->library('email', $config);
-                $this->email->set_newline("\r\n");
-
-                ob_start();
-                $this->load->view('layout/email/'.$template.'.php', $data);
-                $mensaje = ob_get_clean();
-                $this->email->from("no-reply@miuniclaretiana.edu.co", "Sistema de asistencias Uniclaretiana");
-                $this->email->subject( $asunto);
-                $this->email->message($mensaje);
-                $this->email->to($emailDestino,$usuario);                                     
-                if($respuesta = $this->email->send()){
-                    return $respuesta;
-                }else {
-                 return false;
-                }   
-                
+            $err = '';
+            return $this->CorreoModel->dispatchRawEmail($emailDestino, $usuario, $asunto, $mensaje, $err);
         } catch (Exception $e) {
-                    return false;
+            return false;
         }
-              
-        
+    }
+
+    //envio de ausencias
+    public function sendEmailAusencia($to, $subject, $message)
+    {
+        if (empty($to)) return false;
+
+        try {
+            $this->load->model('CorreoModel');
+            $html = '<html><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;color:#1f2937;">'
+                . '<div style="max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">'
+                . '<div style="background:#007bff;color:#ffffff;padding:18px 24px;"><h2 style="margin:0;font-size:18px;">Sistema de Asistencias</h2></div>'
+                . '<div style="padding:22px 24px;font-size:14px;line-height:1.6;">' . $message . '</div>'
+                . '</div></body></html>';
+            $err = '';
+            return $this->CorreoModel->dispatchRawEmail($to, $to, $subject, $html, $err);
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    //envio de email cambio de contraseña
+    public function sendEmailUpdate($data, $template)
+    {
+        return $this->sendEmail($data, $template);
     } 
       //funcion para generar un token y poder restablecer contraseña
     public function token()

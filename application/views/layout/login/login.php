@@ -65,7 +65,7 @@
                             </div>
                         </div>
                     </div>
-                    <strong><a href="<?php base_url(); ?>restaurar_contrasena">¿Olvide la contraseña?</a></strong>
+                    <strong><a href="<?php echo base_url(); ?>restaurar_contrasena">¿Olvide la contraseña?</a></strong>
                     <hr>
                     <div class="row">
                         <!-- /.col -->

@@ -576,3 +576,25 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+
+-- --------------------------------------------------------
+-- Tabla de configuración de correo (Brevo API / Resend API / SMTP)
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `configuracion_correo` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre_config` varchar(100) NOT NULL DEFAULT 'Principal',
+  `proveedor` varchar(30) NOT NULL DEFAULT 'brevo',
+  `smtp_host` varchar(150) DEFAULT NULL,
+  `smtp_port` int(11) DEFAULT 587,
+  `smtp_crypto` varchar(10) DEFAULT 'tls',
+  `smtp_user` varchar(150) DEFAULT NULL,
+  `smtp_pass` text DEFAULT NULL,
+  `api_key` text DEFAULT NULL,
+  `from_email` varchar(150) NOT NULL,
+  `from_name` varchar(150) NOT NULL DEFAULT 'Sistema de Asistencias',
+  `es_predeterminada` tinyint(1) NOT NULL DEFAULT 0,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

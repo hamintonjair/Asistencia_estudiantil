@@ -63,6 +63,7 @@ $route['ir/a/jefe'] = 'docentes/vistaJefe';
 $route['ir/a/coordenadas'] = 'dashboard/coordenadas';
 
 $route['restaurar_contrasena'] = 'login/restaurar';
+$route['configuracion/correo'] = 'correo/index';
 
 
 

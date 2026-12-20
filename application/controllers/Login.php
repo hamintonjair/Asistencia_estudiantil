@@ -20,7 +20,7 @@ class Login extends CI_Controller {
 	}
     public function restaurar()
 	{
-		$this->load->view('layout/login/olvide_contraseña');
+		$this->load->view('layout/login/olvide_contrasena');
 	}
     public function validar(){
         
