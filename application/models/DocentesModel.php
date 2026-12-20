@@ -9,13 +9,20 @@ class DocentesModel extends CI_Model {
 
     }
    
-    //listar docentes asignado al jefe de programa
+    //listar docentes asignado al jefe de programa (incluye recién creados por este jefe o sin idJefe asignado)
 	public function listar()
 	{
-        $this->db->select('*');
-        $this->db->from('docentes');
-        $this->db->where('estado',1);
-        $this->db->where('idJefe',$_SESSION['id']);
+        $jefeId = intval($_SESSION['id']);
+        $this->db->select('d.*');
+        $this->db->from('docentes d');
+        $this->db->join('usuarios u', 'd.id = u.idDocente', 'inner');
+        $this->db->where('d.estado', 1);
+        $this->db->where('u.rol', 'Docente');
+        $this->db->group_start();
+        $this->db->where('d.idJefe', $jefeId);
+        $this->db->or_where('d.idJefe IS NULL', null, false);
+        $this->db->group_end();
+        $this->db->group_by('d.id');
         return $this->db->get()->result();
 	}
      //listar docentes
@@ -30,16 +37,22 @@ class DocentesModel extends CI_Model {
 
         return $this->db->get()->result();
 	}
-    //listar cedulas docentes
+    //listar cedulas docentes (sin duplicados aunque tenga múltiples materias asignadas)
     public function listarCedula(){
-        $this->db->select('d.id,d.cedula, d.nombre, d.apellidos');
+        $jefeId = intval($_SESSION['id']);
+        $this->db->distinct();
+        $this->db->select('d.id, d.cedula, d.nombre, d.apellidos');
         $this->db->from('docentes d');
-        $this->db->join('usuarios u', "d.id = u.idDocente");
-        $this->db->join('asignar_materias a', "d.id = a.idDocente");
-        $this->db->join('materias m', "a.idMateria = m.id");
-        $this->db->where('d.estado',1);
-        $this->db->where('u.rol', "Docente");
-        $this->db->where('a.idJefe', $_SESSION['id']);
+        $this->db->join('usuarios u', 'd.id = u.idDocente', 'inner');
+        $this->db->join('asignar_materias a', 'd.id = a.idDocente', 'left');
+        $this->db->where('d.estado', 1);
+        $this->db->where('u.rol', 'Docente');
+        $this->db->group_start();
+        $this->db->where('a.idJefe', $jefeId);
+        $this->db->or_where('d.idJefe', $jefeId);
+        $this->db->or_where('d.idJefe IS NULL', null, false);
+        $this->db->group_end();
+        $this->db->group_by('d.id');
 
         return $this->db->get()->result();
     }
@@ -54,6 +67,10 @@ class DocentesModel extends CI_Model {
       //registrar
     public function registerDocente($nombre,$apellidos,$cedula,$telefono, $direccion,$correo,$perfil,$pass,$id_materia){
 
+        $idJefe = ($perfil === 'Docente' && isset($_SESSION['rol']) && $_SESSION['rol'] === 'Jefe')
+            ? intval($_SESSION['id'])
+            : null;
+
         $data = array(
             'nombre' => $nombre,
             'apellidos' => $apellidos,
@@ -62,6 +79,7 @@ class DocentesModel extends CI_Model {
             'direccion' => $direccion,
             'correo' => $correo,
             'idMateria' => $id_materia,
+            'idJefe' => $idJefe,
         );
 
 

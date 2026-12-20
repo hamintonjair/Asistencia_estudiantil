@@ -95,8 +95,6 @@ class Docentes extends CI_Controller {
             }
         }
         echo json_encode($sms, JSON_UNESCAPED_UNICODE);
-        sleep(3); 
-
         die();
     }
     //listar docentes

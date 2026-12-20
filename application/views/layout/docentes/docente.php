@@ -34,7 +34,7 @@
                                         <th>Nombre</th>
                                         <th>Apellidos</th>
                                         <th>Cédula</th>
-                                        <th>Teéfono</th>
+                                        <th>Teléfono</th>
                                         <th>Dirección</th>
                                         <th>Correo</th>
                                         <th class="centered">Estado</th>

@@ -1597,6 +1597,9 @@ document.addEventListener("DOMContentLoaded", function() {
     const nextMonthBtn = document.getElementById("nextMonth");
     const currentMonthYear = document.getElementById("currentMonthYear");
     const calendarBody = document.getElementById("calendarBody");
+    if (!calendarBody || !prevMonthBtn || !nextMonthBtn || !currentMonthYear) {
+        return;
+    }
     const weekdays = ["D", "L", "M", "M", "J", "V", "S"];
 
     const currentDate = new Date();
