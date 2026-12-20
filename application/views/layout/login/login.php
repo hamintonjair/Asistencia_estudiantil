@@ -312,8 +312,8 @@
                         </div>
                     </div>
 
-                    <div class="demo-hint">
-                        <strong><i class="fas fa-key mr-1"></i>Demo Admin:</strong> <code>prueba@gmail.com</code> &middot; <code>123456</code>
+                    <div class="demo-hint" id="demoHintBox">
+                        <strong><i class="fas fa-key mr-1"></i>Demo <span id="demoRolLabel">Admin</span>:</strong> <code id="demoEmailLabel">prueba@gmail.com</code> &middot; <code>123456</code>
                     </div>
 
                     <div class="d-flex justify-content-end mb-3">
@@ -342,6 +342,33 @@
     <script src="<?php echo base_url(); ?>assets/dist/js/login.js"></script>
     <script>
         (function() {
+            var demoAccounts = {
+                Admin:      { label: 'Admin',            email: 'prueba@gmail.com',       pass: '123456' },
+                Jefe:       { label: 'Jefe de programa', email: 'jilmar@gmail.com',       pass: '123456' },
+                Docente:    { label: 'Docente',          email: 'daniel@gmail.com',       pass: '123456' },
+                Estudiante: { label: 'Estudiante',       email: 'mafia00796@outlook.com', pass: '123456' }
+            };
+            var selPerfil = document.getElementById('perfil');
+            var inpEmail = document.getElementById('email');
+            var inpPass = document.getElementById('password');
+            var lblRol = document.getElementById('demoRolLabel');
+            var lblEmail = document.getElementById('demoEmailLabel');
+
+            function syncDemoCredentials() {
+                if (!selPerfil) return;
+                var acc = demoAccounts[selPerfil.value];
+                if (!acc) return;
+                if (inpEmail) inpEmail.value = acc.email;
+                if (inpPass) inpPass.value = acc.pass;
+                if (lblRol) lblRol.textContent = acc.label;
+                if (lblEmail) lblEmail.textContent = acc.email;
+            }
+
+            if (selPerfil) {
+                selPerfil.addEventListener('change', syncDemoCredentials);
+                syncDemoCredentials();
+            }
+
             var btn = document.getElementById('btnTogglePass');
             if (!btn) return;
             btn.addEventListener('click', function() {
