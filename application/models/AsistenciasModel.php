@@ -138,15 +138,30 @@ class AsistenciasModel extends CI_Model {
         return $this->db->get()->result();
     }
     //listar asistencias para el docente
-    public function listarAsistencias($idDocente){
+    public function listarAsistencias($idDocente, $idCurso = 0){
         $this->db->select('as.id,as.semestre,as.fecha_registro as fecha,as.asistencia, a.nombre,a.apellidos,a.cedula,c.curso,m.materia');
         $this->db->from('asistencias as');
         $this->db->join('alumnos a', 'as.idAlumno = a.id');
         $this->db->join('materias m', 'as.idMateria = m.id');
         $this->db->join('cursos c', 'as.idCurso = c.id');
         $this->db->join('docentes d', 'as.idDocente = d.id');
-        $this->db->where('d.id', $idDocente);
+        $this->db->where('d.id', intval($idDocente));
+        if (intval($idCurso) > 0) {
+            $this->db->where('as.idCurso', intval($idCurso));
+        }
+        $this->db->order_by('as.id', 'DESC');
         return $this->db->get()->result();
+    }
+
+    public function eliminarAsistenciasRango($idDocente, $desde, $hasta, $idCurso = 0){
+        $this->db->where('idDocente', intval($idDocente));
+        $this->db->where('DATE(fecha_registro) >=', $desde);
+        $this->db->where('DATE(fecha_registro) <=', $hasta);
+        if (intval($idCurso) > 0) {
+            $this->db->where('idCurso', intval($idCurso));
+        }
+        $this->db->delete('asistencias');
+        return $this->db->affected_rows();
     }
         //listar asistencias para el alumno
     public function listarAsistenciasA($idEstudiante){

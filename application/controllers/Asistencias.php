@@ -348,19 +348,21 @@ class Asistencias extends CI_Controller {
         $data['docentes'] = $this->DashboardModel->contarDocentes();
         $data['alumnos'] = $this->DashboardModel->contarAlumnos();
         $data['cursos'] = $this->DashboardModel->contarCursos();
-        $data['programas'] = $this->DashboardModel->contarProgramas();        
+        $data['programas'] = $this->DashboardModel->contarProgramas();
+        $data['cursosDocente'] = $this->MateriasModel->listarC($_SESSION['id']);
 
         $data['suma'] = $data['docentes'] + $data['alumnos'] + $data['cursos']+ $data['programas'] ;
 		$this->load->view('layout/template/header',$data);
         $this->load->view('layout/template/aside');
-        $this->load->view('layout/asistencia/listarAsistencias');
+        $this->load->view('layout/asistencia/listarAsistencias', $data);
         $this->load->view('layout/template/footer');
     }
       //listar asistencias marcadas
       public function listar(){
 
-        $idDocente = $_SESSION['id'];      
-        $data = $this->AsistenciasModel->listarAsistencias($idDocente);
+        $idDocente = $_SESSION['id'];
+        $idCurso = intval($this->input->get('idCurso'));
+        $data = $this->AsistenciasModel->listarAsistencias($idDocente, $idCurso);
         for ($i=0; $i < count($data); $i++) {  
 
             if($data[$i]->asistencia == 'registrada'){
@@ -370,8 +372,32 @@ class Asistencias extends CI_Controller {
                 $data[$i]->estado = '<span class="badge badge-danger">ausente</span>';  
             }             
         }
+        header('Content-Type: application/json; charset=utf-8');
         echo json_encode($data, JSON_UNESCAPED_UNICODE);
-        die();;
+        die();
+    }
+    //vaciar asistencias por rango de fechas (mensual o personalizado)
+    public function eliminarPorRango(){
+        $idDocente = intval($_SESSION['id']);
+        $desde = trim((string) $this->input->post('fecha_desde'));
+        $hasta = trim((string) $this->input->post('fecha_hasta'));
+        $idCurso = intval($this->input->post('idCurso'));
+
+        if ($desde === '' || $hasta === '') {
+            $res = array('ok' => false, 'post' => 'Debes seleccionar fecha inicio y fecha fin.');
+        } elseif ($desde > $hasta) {
+            $res = array('ok' => false, 'post' => 'La fecha inicial no puede ser mayor que la fecha final.');
+        } else {
+            $borrados = $this->AsistenciasModel->eliminarAsistenciasRango($idDocente, $desde, $hasta, $idCurso);
+            if ($borrados > 0) {
+                $res = array('ok' => true, 'post' => 'Se eliminaron ' . $borrados . ' registro(s) de asistencia del rango seleccionado.');
+            } else {
+                $res = array('ok' => false, 'post' => 'No se encontraron registros de asistencia en ese rango de fechas.');
+            }
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($res, JSON_UNESCAPED_UNICODE);
+        die();
     }
     //asistencias marcadas
     public function asistenciasMarcadasA(){

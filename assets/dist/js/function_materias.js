@@ -921,7 +921,11 @@ document.addEventListener("DOMContentLoaded", function() {
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
             "ajax": {
-                "url": " " + base_url + "Asistencias/listar",
+                "url": base_url + "Asistencias/listar",
+                "data": function(d) {
+                    var sel = document.getElementById('filtroCursoAsistencia');
+                    if (sel) d.idCurso = sel.value;
+                },
                 "dataSrc": ""
             },
             "columns": [
