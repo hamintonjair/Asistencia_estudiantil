@@ -179,224 +179,215 @@
                   </div>
                   <!-- /.col -->
               </div>
-              <div class="row">
-                  <div class="col-md-6">
-                      <!-- Formulario para ingresar una nueva nota -->
-                      <form id="nuevaNotaForm">
-                          <?php if( $_SESSION['rol'] == 'Admin'): ?>
-                          <div class="form-group">
-                              <label for="">Su nota es: Pesonal / publica para jefe de programa(<font color="red">*
-                                  </font>)</label>
-                              <select class="form-control" name="tipo_nota" id="tipo_nota">
-                                  <option value="personal">Personal</option>
-                                  <option value="publica">Jefe de programas</option>
-                              </select>
+              <div class="row pb-5 mb-3">
+                  <div class="col-md-6 mb-4">
+                      <div class="card card-primary card-outline h-100 shadow-sm">
+                          <div class="card-header">
+                              <h3 class="card-title font-weight-bold">
+                                  <i class="fas fa-sticky-note text-primary mr-2"></i>Crear nueva nota
+                              </h3>
                           </div>
-                          <?php endif; ?>
-                          <?php if( $_SESSION['rol'] == 'Jefe'): ?>
-                          <div class="form-group">
-                              <label for="">Su nora es: Pesonal / Publica para docentes / Administración(<font
-                                      color="red">*</font>
-                                  )</label>
-                              <select class="form-control" name="tipo_nota" id="tipo_nota">
-                                  <option value="personal">Personal</option>
-                                  <option value="publica">Publica</option>
-                                  <option value="admin">Administración</option>
-                              </select>
-                          </div>
-                          <?php endif; ?>
+                          <div class="card-body">
+                              <!-- Formulario para ingresar una nueva nota -->
+                              <form id="nuevaNotaForm">
+                                  <?php if( $_SESSION['rol'] == 'Admin'): ?>
+                                  <div class="form-group">
+                                      <label for="tipo_nota">Tipo de nota: Personal / Pública para Jefe de programa (<span class="text-danger">*</span>)</label>
+                                      <select class="form-control" name="tipo_nota" id="tipo_nota">
+                                          <option value="personal">Personal</option>
+                                          <option value="publica">Jefe de programas</option>
+                                      </select>
+                                  </div>
+                                  <?php endif; ?>
+                                  <?php if( $_SESSION['rol'] == 'Jefe'): ?>
+                                  <div class="form-group">
+                                      <label for="tipo_nota">Tipo de nota: Personal / Pública para Docentes / Administración (<span class="text-danger">*</span>)</label>
+                                      <select class="form-control" name="tipo_nota" id="tipo_nota">
+                                          <option value="personal">Personal</option>
+                                          <option value="publica">Pública (Docentes)</option>
+                                          <option value="admin">Administración</option>
+                                      </select>
+                                  </div>
+                                  <?php endif; ?>
 
-                          <?php if($_SESSION['rol'] == 'Docente'): ?>
-                          <div class='form-group'>
-                              <label for='medida'>¿Su nota es para?</label>
-                              <input type="text" id="buscador3" class="form-control" placeholder="Buscar curso..."
-                                  oninput="filtrarCurso()">
-                              <select class="form-control" id="idCurso" name="idCurso">
-                                  <option selected="selected">Seleccionar..</option>
-                                  <?php foreach ($curso as $row){ ?>
-                                  <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?>
-                                  </option>
-                                  <option value="Jefe">Jefe de programa</option>
+                                  <?php if($_SESSION['rol'] == 'Docente'): ?>
+                                  <div class='form-group'>
+                                      <label for='idCurso'>¿Su nota es para?</label>
+                                      <input type="text" id="buscador3" class="form-control mb-2" placeholder="Buscar curso..."
+                                          oninput="filtrarCurso()">
+                                      <select class="form-control" id="idCurso" name="idCurso">
+                                          <option selected="selected">Seleccionar..</option>
+                                          <?php foreach ($curso as $row){ ?>
+                                          <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?></option>
+                                          <option value="Jefe">Jefe de programa</option>
+                                          <?php }; ?>
+                                      </select>
+                                  </div>
+                                  <div class="form-group">
+                                      <label for="tipo_nota">Personal / Pública (<span class="text-danger">*</span>)</label>
+                                      <select class="form-control" name="tipo_nota" id="tipo_nota">
+                                          <option value="personal">Personal</option>
+                                          <option value="publica">Pública</option>
+                                      </select>
+                                  </div>
+                                  <?php endif; ?>
+                                  <?php if( $_SESSION['rol'] == 'Estudiante'): ?>
+                                  <div class='form-group'>
+                                      <label for='idCurso'>¿Su nota es para?</label>
+                                      <input type="text" id="buscador3" class="form-control mb-2" placeholder="Buscar curso..."
+                                          oninput="filtrarCurso()">
+                                      <select class="form-control" id="idCurso" name="idCurso">
+                                          <option selected="selected">Seleccionar..</option>
+                                          <?php foreach ($curso as $row){ ?>
+                                          <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?></option>
+                                          <?php }; ?>
+                                      </select>
+                                  </div>
+                                  <div class="form-group">
+                                      <label for="tipo_nota">Personal / Pública (<span class="text-danger">*</span>)</label>
+                                      <select class="form-control" name="tipo_nota" id="tipo_nota">
+                                          <option value="personal">Personal</option>
+                                          <option value="publica">Pública</option>
+                                      </select>
+                                  </div>
+                                  <?php endif; ?>
 
-                                  <?php }; ?>
-                              </select>
+                                  <div class="form-group">
+                                      <label for="titulo">Título (<span class="text-danger">*</span>)</label>
+                                      <input type="text" class="form-control" name="titulo" id="titulo" placeholder="Escribe un título breve">
+                                  </div>
+                                  <div class="form-group">
+                                      <label for="contenido">Contenido (<span class="text-danger">*</span>)</label>
+                                      <textarea class="form-control" name="contenido" id="contenido" rows="3"
+                                          placeholder="Escribe el contenido de tu nota..."></textarea>
+                                  </div>
+                                  <div class="form-group">
+                                      <label for="color">Color de etiqueta (<span class="text-danger">*</span>)</label>
+                                      <select class="form-control" name="color" id="color">
+                                          <option value="yellow">Amarillo</option>
+                                          <option value="blue">Azul</option>
+                                          <option value="cyan">Cian</option>
+                                          <option value="gray">Gris</option>
+                                          <option value="orange">Naranja</option>
+                                          <option value="magenta">Magenta</option>
+                                          <option value="maroon">Marrón</option>
+                                          <option value="purple">Morado</option>
+                                          <option value="olive">Oliva</option>
+                                          <option value="gold">Oro</option>
+                                          <option value="silver">Plata</option>
+                                          <option value="red">Rojo</option>
+                                          <option value="pink">Rosa</option>
+                                          <option value="salmon">Salmón</option>
+                                          <option value="green">Verde</option>
+                                          <option value="violet">Violeta</option>
+                                      </select>
+                                  </div>
+                                  <button type="submit" class="btn btn-primary btn-block">
+                                      <i class="fas fa-save mr-1"></i> Guardar Nota
+                                  </button>
+                              </form>
                           </div>
-                          <div class="form-group">
-                              <label for="">Pesonal / Publica (<font color="red">*</font>)</label>
-                              <select class="form-control" name="tipo_nota" id="tipo_nota">
-                                  <option value="personal">Personal</option>
-                                  <option value="publica">Publica</option>
-                              </select>
-                          </div>
-                          <?php endif; ?>
-                          <?php if( $_SESSION['rol'] == 'Estudiante'): ?>
-                          <div class='form-group'>
-                              <label for='medida'>¿Su nota es para?</label>
-                              <input type="text" id="buscador3" class="form-control" placeholder="Buscar curso..."
-                                  oninput="filtrarCurso()">
-                              <select class="form-control" id="idCurso" name="idCurso">
-                                  <option selected="selected">Seleccionar..</option>
-                                  <?php foreach ($curso as $row){ ?>
-                                  <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?>
-                                  </option>
-                                  <?php }; ?>
-                              </select>
-                          </div>
-                          <div class="form-group">
-                              <label for="">Pesonal / Publica (<font color="red">*</font>)</label>
-                              <select class="form-control" name="tipo_nota" id="tipo_nota">
-                                  <option value="personal">Personal</option>
-                                  <option value="publica">Publica</option>
-                              </select>
-                          </div>
-                          <?php endif; ?>
-
-                          <div class="form-group">
-                              <label for="titulo">Título (<font color="red">*</font>)</label>
-                              <input type="text" class="form-control" name="titulo" id="titulo" placeholder="Título">
-                          </div>
-                          <div class="form-group">
-                              <label for="contenido">Contenido (<font color="red">*</font>)</label>
-                              <textarea class="form-control" name="contenido" id="contenido"
-                                  placeholder="Contenido"></textarea>
-                          </div>
-                          <div class="form-group">
-                              <label for="color">Color (<font color="red">*</font>)</label>
-                              <select class="form-control" name="color" id="color">
-                                  <option value="yellow">Amarillo</option>
-                                  <option value="blue">Azul</option>
-                                  <option value="cyan">Cian</option>
-                                  <option value="gray">Gris</option>
-                                  <option value="orange">Naranja</option>
-                                  <option value="magenta">Magenta</option>
-                                  <option value="maroon">Marrón</option>
-                                  <option value="purple">Morado</option>
-                                  <option value="olive">Oliva</option>
-                                  <option value="gold">Oro</option>
-                                  <option value="silver">Plata</option>
-                                  <option value="red">Rojo</option>
-                                  <option value="pink">Rosa</option>
-                                  <option value="salmon">Salmón</option>
-                                  <option value="green">Verde</option>
-                                  <option value="violet">Violeta</option>
-
-                                  <!-- Agrega más opciones de colores según lo desees -->
-                              </select>
-                          </div>
-                          <button type="submit" class="btn btn-primary">Guardar Nota</button>
-                      </form>
+                      </div>
                   </div>
-                  <div class="col-md-6">
-                      <!-- Lista de notas existentes -->
-                      <p style="text-align:center;">Nota personales.</p>
-                      <?php if(empty($notasPersonal)): ?>
-                      <p style="text-align:center;">No hay notas disponibles en este momento.</p>
-                      <?php else: ?>
-                      <ul class="notas-lista">
-                          <?php foreach ($notasPersonal as $nota): ?>
-                          <li class="nota-item" data-id="<?php echo $nota->id; ?>"
-                              style="background-color: <?php echo $nota->color; ?>">
-                              <?php if($_SESSION['rol'] == 'Admin'){ ?>
-                              <?php echo $nota->titulo; ?>
-                              <?php }if($_SESSION['rol'] == 'Jefe'){ ?>
-                              <?php echo $nota->titulo; ?>
-                              <?php }if($_SESSION['rol'] == 'Docente'){ ?>
-                              <?php echo $nota->titulo; ?>
-                              <?php }if($_SESSION['rol'] == 'Estudiante'): ?>
-                              <?php echo $nota->titulo; ?> : <?php echo $nota->curso; ?>
+
+                  <div class="col-md-6 mb-4">
+                      <!-- Notas personales -->
+                      <div class="card card-info card-outline shadow-sm mb-4">
+                          <div class="card-header">
+                              <h3 class="card-title font-weight-bold">
+                                  <i class="fas fa-bookmark text-info mr-2"></i>Notas personales
+                              </h3>
+                          </div>
+                          <div class="card-body" style="max-height:300px;overflow-y:auto;">
+                              <?php if(empty($notasPersonal)): ?>
+                              <p class="text-center text-muted mb-0 py-3">No hay notas personales disponibles en este momento.</p>
+                              <?php else: ?>
+                              <ul class="notas-lista list-unstyled mb-0">
+                                  <?php foreach ($notasPersonal as $nota): ?>
+                                  <li class="nota-item nota-card-clean mb-2" data-id="<?php echo $nota->id; ?>"
+                                      style="border-left: 5px solid <?php echo htmlspecialchars($nota->color, ENT_QUOTES, 'UTF-8'); ?>;">
+                                      <div class="d-flex justify-content-between align-items-start">
+                                          <strong class="text-dark">
+                                              <?php if($_SESSION['rol'] == 'Estudiante'): ?>
+                                                  <?php echo htmlspecialchars($nota->titulo, ENT_QUOTES, 'UTF-8'); ?> : <?php echo htmlspecialchars($nota->curso, ENT_QUOTES, 'UTF-8'); ?>
+                                              <?php else: ?>
+                                                  <?php echo htmlspecialchars($nota->titulo, ENT_QUOTES, 'UTF-8'); ?>
+                                              <?php endif; ?>
+                                          </strong>
+                                          <button class="btnEliminarNota btn btn-outline-danger btn-xs ml-2">
+                                              <i class="fas fa-trash-alt mr-1"></i>Eliminar
+                                          </button>
+                                      </div>
+                                      <?php if(!empty($nota->contenido)): ?>
+                                      <div class="contenido-nota text-secondary mt-1">
+                                          <?php echo htmlspecialchars($nota->contenido, ENT_QUOTES, 'UTF-8'); ?>
+                                      </div>
+                                      <?php endif; ?>
+                                  </li>
+                                  <?php endforeach; ?>
+                              </ul>
                               <?php endif; ?>
-                              <button class="btnEliminarNota btn btn-danger btn-sm float-right">Eliminar</button>
-                              <div class="contenido-nota">
-                                  <?php echo $nota->contenido; ?>
+                          </div>
+                      </div>
+
+                      <!-- Notas públicas según el rol -->
+                      <div class="card card-secondary card-outline shadow-sm mb-0">
+                          <div class="card-header">
+                              <h3 class="card-title font-weight-bold">
+                                  <i class="fas fa-bullhorn text-secondary mr-2"></i>Notas públicas
+                              </h3>
+                          </div>
+                          <div class="card-body">
+                              <?php if($_SESSION['rol'] == 'Docente' || $_SESSION['rol'] == 'Estudiante'): ?>
+                              <div class='form-group'>
+                                  <label for='idCursos'>Notas públicas por curso</label>
+                                  <input type="text" id="buscador34" class="form-control mb-2" placeholder="Buscar curso..."
+                                      oninput="filtrarCursos()">
+                                  <select class="form-control" id="idCursos" name="idCursos">
+                                      <option selected="selected">Seleccionar..</option>
+                                      <?php foreach ($curso as $row){ ?>
+                                      <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?></option>
+                                      <?php }; ?>
+                                  </select>
                               </div>
-                          </li>
-                          <?php endforeach; ?>
-                      </ul>
-                      <?php endif; ?>
-                      <!-- nota de los docentes y estudiantes del curso vista para el ellos mismos -->
+                              <div id="notasContainer" class="notas-publicas-box mb-3"></div>
+                              <?php endif; ?>
 
-                      <?php if($_SESSION['rol'] == 'Docente' || $_SESSION['rol'] == 'Estudiante'): ?>
-                      <div class='form-group'>
-                          <p style="text-align:center;">Nota publicas por curso.</p>
-                          <label for='medida'>Curso que deseas ver nota publica</label>
-                          <input type="text" id="buscador34" class="form-control" placeholder="Buscar curso..."
-                              oninput="filtrarCursos()">
-                          <select class="form-control" id="idCursos" name="idCursos">
-                              <option selected="selected">Seleccionar..</option>
-                              <?php foreach ($curso as $row){ ?>
-                              <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?>
-                              </option>
-                              <?php }; ?>
-                          </select>
+                              <?php if( $_SESSION['rol'] == 'Jefe'): ?>
+                              <div class='form-group'>
+                                  <label for='idDocente'>Notas públicas de docentes y administración</label>
+                                  <select class="form-control" id="idDocente" name="idDocente">
+                                      <option selected="selected">Seleccionar..</option>
+                                      <option value="Docente">Docente</option>
+                                      <option value="Admin">Administración</option>
+                                  </select>
+                              </div>
+                              <div id="notasContainerr" class="notas-publicas-box"></div>
+                              <?php endif; ?>
+
+                              <?php if( $_SESSION['rol'] == 'Docente'): ?>
+                              <div class='form-group mt-3'>
+                                  <label for='idJefe'>Notas públicas del jefe de programa</label>
+                                  <select class="form-control" id="idJefe" name="idJefe">
+                                      <option selected="selected">Seleccionar..</option>
+                                      <option value="Jefe">Jefe de programa</option>
+                                  </select>
+                              </div>
+                              <div id="notasContainerJ" class="notas-publicas-box"></div>
+                              <?php endif; ?>
+
+                              <?php if( $_SESSION['rol'] == 'Admin'): ?>
+                              <div class='form-group'>
+                                  <label for='idAdmin'>Notas públicas del jefe de programa</label>
+                                  <select class="form-control" id="idAdmin" name="idAdmin">
+                                      <option selected="selected">Seleccionar..</option>
+                                      <option value="Jefe">Jefe de programa</option>
+                                  </select>
+                              </div>
+                              <div id="notasContainerA" class="notas-publicas-box"></div>
+                              <?php endif; ?>
+                          </div>
                       </div>
-                      <?php endif; ?>
-                      <?php if($_SESSION['rol'] == 'Docente' || $_SESSION['rol'] == 'Estudiante'): ?>
-
-                      <div id="notasContainer">
-
-                      </div>
-                      <?php endif; ?>
-                      <!-- nota de los docentes del programa vista para el jefe -->
-
-                      <?php if( $_SESSION['rol'] == 'Jefe'): ?>
-                      <div class='form-group'>
-                          <p style="text-align:center;">Nota publicas por de los docentes del programa.</p>
-                          <label for='medida'>Notas publica</label>
-                          <select class="form-control" id="idDocente" name="idDocente">
-                              <option selected="selected">Seleccionar..</option>
-                              <option value="Docente">Docente</option>
-                              <option value="Admin">Administración</option>
-
-                              <!-- Agrega más opciones de colores según lo desees -->
-                          </select>
-                          </select>
-                      </div>
-                      <?php endif; ?>
-                      <?php if($_SESSION['rol'] == 'Jefe'): ?>
-
-                      <div id="notasContainerr">
-
-                      </div>
-                      <?php endif; ?>
-                      <!-- nota de los jefes del programa vista para el docente -->
-
-                      <?php if( $_SESSION['rol'] == 'Docente'): ?>
-                      <div class='form-group'>
-                          <p style="text-align:center;">Nota publicas por el jefe de programa.</p>
-                          <label for='medida'>Notas publica</label>
-                          <select class="form-control" id="idJefe" name="idJefe">
-                              <option selected="selected">Seleccionar..</option>
-                              <option value="Jefe">Jefe de programa</option>
-                              <!-- Agrega más opciones de colores según lo desees -->
-                          </select>
-                          </select>
-                      </div>
-                      <?php endif; ?>
-                      <?php if($_SESSION['rol'] == 'Docente'): ?>
-
-                      <div id="notasContainerJ">
-
-                      </div>
-                      <?php endif; ?>
-                      <!-- nota de los jefes del programa vista para el admin -->
-                      <?php if( $_SESSION['rol'] == 'Admin'): ?>
-                      <div class='form-group'>
-                          <p style="text-align:center;">Nota publicas por el jefe de programa.</p>
-                          <label for='medida'>Notas publica</label>
-                          <select class="form-control" id="idAdmin" name="idAdmin">
-                              <option selected="selected">Seleccionar..</option>
-                              <option value="Jefe">Jefe de programa</option>
-                              <!-- Agrega más opciones de colores según lo desees -->
-                          </select>
-                          </select>
-                      </div>
-                      <?php endif; ?>
-                      <?php if($_SESSION['rol'] == 'Admin'): ?>
-
-                      <div id="notasContainerA">
-
-                      </div>
-                      <?php endif; ?>
                   </div>
               </div>
           </div>
@@ -405,6 +396,37 @@
       <!-- /.content -->
   </div>
   <!-- /.content-wrapper -->
+  <style>
+    .content-wrapper > .content {
+      padding-bottom: 36px;
+    }
+    .nota-card-clean {
+      background: #f8f9fa !important;
+      color: #212529 !important;
+      border-radius: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid #e9ecef;
+      border-right: 1px solid #e9ecef;
+      border-bottom: 1px solid #e9ecef;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .nota-card-clean .contenido-nota {
+      color: #495057 !important;
+      font-size: 13.5px;
+      font-weight: 400;
+    }
+    .notas-publicas-box .nota-item,
+    .notas-publicas-box .nota {
+      border-radius: 8px !important;
+      padding: 12px 14px !important;
+      margin-bottom: 10px !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .notas-publicas-box .nota-item *,
+    .notas-publicas-box .nota * {
+      text-shadow: none !important;
+    }
+  </style>
 
   <script>
 // Obtén los datos de porcentajes por categoría (pueden ser proporcionados por el controlador o modelo)
