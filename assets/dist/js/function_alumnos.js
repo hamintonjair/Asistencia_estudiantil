@@ -403,14 +403,12 @@ function buscarCedula() {
                 $('#cedula').val(resp[0].cedula);
                 $('#telefono').val(resp[0].telefono);
                 $('#direccion').val(resp[0].direccion);
-                $('#id_materia').val("Seleccionar..");
-                $('#idCurso').val("Seleccionar..");
-                $('#semestre').val("Seleccionar..");
-                $('#clave').val(resp[0].clave);
+                $('#id_materia').val(resp[0].idMateria || "Seleccionar..");
+                $('#idCurso').val(resp[0].idCurso || "Seleccionar..");
+                $('#semestre').val(resp[0].semestre || "Seleccionar..");
+                $('#clave').val('');
                 $('#correo').val(resp[0].correo);
                 $('#matriculado').val(resp[0].aprobado);
-
-
             }
         }
     });
