@@ -817,6 +817,7 @@ function deshabilitarAsistencia() {
                     location.reload();
                 }, 2000);
             } else {
+                hideLoading();
                 Swal.fire({
                     position: 'top-end',
                     icon: 'error',
@@ -824,10 +825,10 @@ function deshabilitarAsistencia() {
                     showConfirmButton: false,
                     timer: 2200
                 });
-
             }
         },
         error: function() {
+            hideLoading();
             Swal.fire({
                 position: 'top-end',
                 icon: 'error',
@@ -835,7 +836,6 @@ function deshabilitarAsistencia() {
                 showConfirmButton: false,
                 timer: 2200
             });
-            hideLoading();
         }
     });
 }
@@ -893,15 +893,30 @@ document.addEventListener("DOMContentLoaded", function() {
                                     location.reload();
                                 }, 2000);
                             } else {
-
+                                hideLoading();
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
                                     title: response.post,
                                     showConfirmButton: false,
                                     timer: 2200
-                                })
+                                });
+                                if (response.already_enabled) {
+                                    setTimeout(function() {
+                                        location.reload();
+                                    }, 1500);
+                                }
                             }
+                        },
+                        error: function() {
+                            hideLoading();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: 'Error al procesar la solicitud',
+                                showConfirmButton: false,
+                                timer: 2200
+                            });
                         }
 
                     });

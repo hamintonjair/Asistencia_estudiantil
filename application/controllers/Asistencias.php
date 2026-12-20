@@ -32,26 +32,14 @@ class Asistencias extends CI_Controller {
 	{
         $idDocente = $_SESSION['id'];
         $asistencia_habilitada = $this->AsistenciasModel->habilitada($idDocente);
-       //si no hay asistencia habilitada crea la asistencia false para que el boton se deshabilite de lo contrario lo habilita
-        if(empty($asistencia_habilitada)){
-            $cookie_datos = array(
-                'asistencia_habilitada' => false,                                              
-            );
-            $tiempo_actual = time();
-            //  // Establece el tiempo de duración deseado en segundos (por ejemplo, 30 minutos).
-             $duracion_segundos = 60 * 60; // 30 minutos             
-            $this->input->set_cookie('asistencia_info', json_encode($cookie_datos),$duracion_segundos);
-        }else{
-
-            $cookie_datos = array(
-                'asistencia_habilitada' => true,                                              
-            );
-            $tiempo_actual = time();
-            //  // Establece el tiempo de duración deseado en segundos (por ejemplo, 30 minutos).
-             $duracion_segundos = 60 * 60; // 30 minutos             
-            $this->input->set_cookie('asistencia_info', json_encode($cookie_datos),$duracion_segundos);
-             
-        }  
+        $estaHabilitada = !empty($asistencia_habilitada);
+        $data['asistencia_habilitada'] = $estaHabilitada;
+        $data['asistencia_activa'] = $estaHabilitada ? $asistencia_habilitada[0] : null;
+        $cookie_datos = array(
+            'asistencia_habilitada' => $estaHabilitada,
+        );
+        $duracion_segundos = 60 * 60;
+        $this->input->set_cookie('asistencia_info', json_encode($cookie_datos), $duracion_segundos);
         $data['program'] = $this->MateriasModel->listar();
         $data['curs'] = $this->MateriasModel->listarCursos();
         $data['program'] = $this->MateriasModel->listarP($idDocente);
@@ -123,7 +111,7 @@ class Asistencias extends CI_Controller {
                                             $msg = array('ok' => false, 'post'=> 'Se produjo un errorr');
                                         }                
                                 }else{
-                                    $msg = array('ok' => false, 'post'=> 'Ya está habilitado la vista asistencias.');
+                                    $msg = array('ok' => false, 'already_enabled' => true, 'post'=> 'Ya está habilitada la vista de asistencias.');
                                 }
                             }                    
                         }
@@ -185,8 +173,8 @@ class Asistencias extends CI_Controller {
                     }                
                 
             }                
+            header('Content-Type: application/json; charset=utf-8');
             echo json_encode($msg, JSON_UNESCAPED_UNICODE);
-            sleep(3); 
             die();
             // Resto del código para habilitar o deshabilitar la vista de asistencia...
         } else {

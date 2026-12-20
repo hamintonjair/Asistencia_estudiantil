@@ -23,18 +23,9 @@
                     <h3 class="card-title">Habilitar la vista asistencias para los estudiantes. (<font color="red">
                             "Recuerda que solo se habilita una vez por curso."</font>)</h3>
                 </div>
-                <?php 
-                   if(isset($_COOKIE['asistencia_info'])) {
-                    $cookie_data = json_decode($_COOKIE['asistencia_info'], true);
-                    }                
-                 ?>
                 <!-- /.card-header -->
                 <div class="card-body">
                     <form id="frmHabilitar">
-                        <div id="loading" style="display: none;">
-                            <i class="fas fa-spinner fa-spin"></i> Cargando...
-                        </div>
-
                         <div class='table-responsive'>
                             <table id="tableHabilitar" class="table table-light table-hover table-bordered">
                                 <thead class="thead-dark">
@@ -81,16 +72,13 @@
                                         </select>
                                     </td>
                                     <td>
-                                        <?php                                     
-                                         if (isset($cookie_data['asistencia_habilitada']) && $cookie_data['asistencia_habilitada'] === true):
-                                          ?>
+                                        <?php if (!empty($asistencia_habilitada)): ?>
                                         <button type="button" onclick="deshabilitarAsistencia();"
                                             class="btn btn-danger">Deshabilitar Asistencia</button>
                                         <?php else: ?>
                                         <button type="submit" id="btnhabilitar" class="btn btn-success">Habilitar
                                             Asistencia</button>
                                         <?php endif; ?>
-                                        
                                     </td>
 
                                 </tr>
