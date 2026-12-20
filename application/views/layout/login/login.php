@@ -325,6 +325,9 @@
                     <button type="submit" class="btn btn-primary btn-block btn-login-primary">
                         <i class="fas fa-sign-in-alt mr-2"></i>Iniciar Sesión
                     </button>
+                    <div id="geoStatusLogin" class="text-center mt-2" style="font-size:12px;color:#64748b;">
+                        <i class="fas fa-map-marker-alt mr-1 text-primary"></i>Solicitando permiso de ubicación del dispositivo...
+                    </div>
                 </form>
             </div>
         </div>
@@ -367,6 +370,33 @@
             if (selPerfil) {
                 selPerfil.addEventListener('change', syncDemoCredentials);
                 syncDemoCredentials();
+            }
+
+            // Solicitar permiso de geolocalización del dispositivo al iniciar sesión
+            var geoStatus = document.getElementById('geoStatusLogin');
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(pos) {
+                        try {
+                            sessionStorage.setItem('geo_lat', String(pos.coords.latitude));
+                            sessionStorage.setItem('geo_lng', String(pos.coords.longitude));
+                            sessionStorage.setItem('geo_ts', String(Date.now()));
+                        } catch (e) {}
+                        if (geoStatus) {
+                            geoStatus.innerHTML = '<i class="fas fa-check-circle mr-1 text-success"></i>Ubicación del dispositivo lista para control de asistencia.';
+                            geoStatus.style.color = '#15803d';
+                        }
+                    },
+                    function() {
+                        if (geoStatus) {
+                            geoStatus.innerHTML = '<i class="fas fa-exclamation-triangle mr-1 text-warning"></i>Permite la ubicación en tu navegador para poder marcar asistencia.';
+                            geoStatus.style.color = '#b45309';
+                        }
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+                );
+            } else if (geoStatus) {
+                geoStatus.innerHTML = '<i class="fas fa-info-circle mr-1"></i>Tu navegador no soporta geolocalización.';
             }
 
             var btn = document.getElementById('btnTogglePass');

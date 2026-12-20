@@ -63,53 +63,65 @@
 // JavaScript para obtener la ubicación y enviarla al controlador al marcar la asistencia
 document.querySelectorAll('.marcarAsistencia').forEach(button => {
     button.addEventListener('click', () => {
-        if (navigator.geolocation) {
-            const row = button.closest('tr');
-            navigator.geolocation.getCurrentPosition(position => {
-                const lat = position.coords.latitude;
-                const lng = position.coords.longitude;
-                const cedula = button.getAttribute('data-id');
-                const id = row.querySelector("input[id='id']").value;
-                const idDocente = row.querySelector("input[id='idDocente']").value;
-                const idMateria = row.querySelector("input[id='idMateria']").value;
-                const idCurso = row.querySelector("input[id='idCurso']").value;
-                const semestre = row.querySelector("input[id='semestre']").value;
-                let base_url = '/marcar/asistencia';
+        const row = button.closest('tr');
+        function enviarAsistencia(lat, lng) {
+            const cedula = button.getAttribute('data-id');
+            const id = row.querySelector("input[id='id']").value;
+            const idDocente = row.querySelector("input[id='idDocente']").value;
+            const idMateria = row.querySelector("input[id='idMateria']").value;
+            const idCurso = row.querySelector("input[id='idCurso']").value;
+            const semestre = row.querySelector("input[id='semestre']").value;
+            let base_url = '/marcar/asistencia';
 
-                function showLoading() {
-                    $('.loading-overlay').fadeIn();
-                }
-
-                function hideLoading() {
+            $('.loading-overlay').fadeIn();
+            const xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState === 4) {
                     $('.loading-overlay').fadeOut();
-                }
-                showLoading();
-
-                const xhttp = new XMLHttpRequest();
-                xhttp.onreadystatechange = function() {
-                    if (this.readyState === 4) {
-                        hideLoading();
-                        if (this.status === 200) {
-                            const resp = JSON.parse(this.responseText);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: resp.ok ? 'success' : 'error',
-                                title: resp.post,
-                                showConfirmButton: false,
-                                timer: 3000
-                            });
-                        } else {
-                            Swal.fire('Error', 'No se pudo registrar la asistencia.', 'error');
-                        }
+                    if (this.status === 200) {
+                        const resp = JSON.parse(this.responseText);
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: resp.ok ? 'success' : 'error',
+                            title: resp.post,
+                            showConfirmButton: false,
+                            timer: 3200
+                        });
+                    } else {
+                        Swal.fire('Error', 'No se pudo registrar la asistencia.', 'error');
                     }
-                };
-                xhttp.open('POST', base_url, true);
-                xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
-                xhttp.send('lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&idDocente=' + encodeURIComponent(idDocente) + '&idMateria=' + encodeURIComponent(idMateria) +
-                    '&idCurso=' + encodeURIComponent(idCurso) + '&semestre=' + encodeURIComponent(semestre) + '&cedula=' + encodeURIComponent(cedula) + '&id=' + encodeURIComponent(id));
-            }, function() {
-                Swal.fire('Ubicación requerida', 'Debes permitir el acceso a la ubicación en tu navegador para marcar asistencia.', 'warning');
-            }, { enableHighAccuracy: true, timeout: 10000 });
+                }
+            };
+            xhttp.open('POST', base_url, true);
+            xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+            xhttp.send('lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&idDocente=' + encodeURIComponent(idDocente) + '&idMateria=' + encodeURIComponent(idMateria) +
+                '&idCurso=' + encodeURIComponent(idCurso) + '&semestre=' + encodeURIComponent(semestre) + '&cedula=' + encodeURIComponent(cedula) + '&id=' + encodeURIComponent(id));
+        }
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    try {
+                        sessionStorage.setItem('geo_lat', String(position.coords.latitude));
+                        sessionStorage.setItem('geo_lng', String(position.coords.longitude));
+                        sessionStorage.setItem('geo_ts', String(Date.now()));
+                    } catch (e) {}
+                    enviarAsistencia(position.coords.latitude, position.coords.longitude);
+                },
+                function() {
+                    var cachedLat = null, cachedLng = null;
+                    try {
+                        cachedLat = sessionStorage.getItem('geo_lat');
+                        cachedLng = sessionStorage.getItem('geo_lng');
+                    } catch (e) {}
+                    if (cachedLat && cachedLng) {
+                        enviarAsistencia(cachedLat, cachedLng);
+                    } else {
+                        Swal.fire('Ubicación requerida', 'Debes permitir el acceso a la ubicación en tu navegador para marcar asistencia.', 'warning');
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            );
         } else {
             Swal.fire({
                 position: 'top-end',
