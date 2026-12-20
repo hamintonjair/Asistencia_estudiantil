@@ -165,4 +165,12 @@ class Dashboard extends CI_Controller {
         die();
        
     }
+
+    //manual de ayuda interactivo por rol
+    public function ayuda(){
+        $this->load->view( 'layout/template/header' );
+        $this->load->view( 'layout/template/aside' );
+        $this->load->view( 'layout/ayuda/manual' );
+        $this->load->view( 'layout/template/footer' );
+    }
 }

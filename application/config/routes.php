@@ -64,6 +64,7 @@ $route['ir/a/coordenadas'] = 'dashboard/coordenadas';
 
 $route['restaurar_contrasena'] = 'login/restaurar';
 $route['configuracion/correo'] = 'correo/index';
+$route['manual/ayuda'] = 'dashboard/ayuda';
 
 
 
