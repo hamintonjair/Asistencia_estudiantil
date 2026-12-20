@@ -44,7 +44,7 @@
 <script src="<?php echo base_url(); ?>assets/dist/js/function_materias.js?v=20261219b"></script>
 <script src="<?php echo base_url(); ?>assets/dist/js/function_admin.js"></script>
 <script src="<?php echo base_url(); ?>assets/dist/js/function_docente.js?v=20261219"></script>
-<script src="<?php echo base_url(); ?>assets/dist/js/function_alumnos.js?v=20261219"></script>
+<script src="<?php echo base_url(); ?>assets/dist/js/function_alumnos.js?v=20261219b"></script>
 
 
 </body>

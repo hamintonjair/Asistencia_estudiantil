@@ -370,45 +370,53 @@ function actualizarPerfil() {
 }
 //buscar por cedula
 function buscarCedula() {
-
     let base_url = '/';
-
     const select = $("#cedulaA");
-    const ced = select.val();
-    // const cod = nomb.replace(/ /g, '+');
+    const ced = (select.val() || '').trim();
+
+    // Limpiar campos académicos y contraseña siempre que cambie la cédula
+    $('#id_materia').val("Seleccionar..");
+    $('#idCurso').val("Seleccionar..");
+    $('#semestre').val("Seleccionar..");
+    $('#clave').val('');
+
+    if (ced === '') {
+        $('#nombre').val('');
+        $('#apellidos').val('');
+        $('#cedula').val('');
+        $('#telefono').val('');
+        $('#direccion').val('');
+        $('#correo').val('');
+        return;
+    }
 
     $.ajax({
-        url: base_url + 'Alumnos/buscarEstudiante/' + ced,
+        url: base_url + 'Alumnos/buscarEstudiante/' + encodeURIComponent(ced),
         type: "GET",
         dataType: "json",
-        data: {
-            ced: ced
-        },
+        cache: false,
         success: function(resp) {
-
-            if (resp.ok == false) {
-
+            if (!resp || resp.ok === false || !Array.isArray(resp) || resp.length === 0) {
                 Swal.fire({
                     position: 'top-end',
                     icon: 'error',
-                    title: resp.post,
+                    title: (resp && resp.post) ? resp.post : 'No se encontró el estudiante.',
                     showConfirmButton: false,
                     timer: 2200
-                })
+                });
                 $("#nombre").focus();
-
             } else {
-                $('#nombre').val(resp[0].nombre);
-                $('#apellidos').val(resp[0].apellidos);
-                $('#cedula').val(resp[0].cedula);
-                $('#telefono').val(resp[0].telefono);
-                $('#direccion').val(resp[0].direccion);
-                $('#id_materia').val(resp[0].idMateria || "Seleccionar..");
-                $('#idCurso').val(resp[0].idCurso || "Seleccionar..");
-                $('#semestre').val(resp[0].semestre || "Seleccionar..");
+                $('#nombre').val(resp[0].nombre || '');
+                $('#apellidos').val(resp[0].apellidos || '');
+                $('#cedula').val(resp[0].cedula || '');
+                $('#telefono').val(resp[0].telefono || '');
+                $('#direccion').val(resp[0].direccion || '');
+                $('#correo').val(resp[0].correo || '');
+                $('#matriculado').val(resp[0].aprobado || 'Si');
+                $('#id_materia').val("Seleccionar..");
+                $('#idCurso').val("Seleccionar..");
+                $('#semestre').val("Seleccionar..");
                 $('#clave').val('');
-                $('#correo').val(resp[0].correo);
-                $('#matriculado').val(resp[0].aprobado);
             }
         }
     });

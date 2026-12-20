@@ -159,27 +159,19 @@ class AlumnosModel extends CI_Model {
            return $resultados->row();
         }	
     }
-    //buscar aestudiante por cedula
+    //buscar estudiante por cedula (solo datos personales del alumno seleccionado)
     public function getCedula($cedula){
-
-            $this->db->select('*');
-            $this->db->from('alumnos');
-            $this->db->where('cedula', $cedula);
-            $data = $this->db->get()->result();
-            $id = $data[0]->id;
-            $this->db->select('a.*, u.clave');
-            $this->db->from('alumnos a');
-            $this->db->from('usuarios u', 'a.id = u.idDocente');
-            $this->db->where('u.idDocente', $id);
-            $dato = $this->db->get()->result();
-
-            if (!empty($dato) ) {
-                $result = $dato ;
-                // array( 'ok' => true, 1 => $data ) ;
-            } else {
-                $result = false;
-            }
-            return $result;
+        $ced = trim((string) $cedula);
+        if ($ced === '') {
+            return false;
+        }
+        $this->db->select('id, nombre, apellidos, cedula, telefono, direccion, correo, aprobado');
+        $this->db->from('alumnos');
+        $this->db->where('cedula', $ced);
+        $this->db->where('estado', 1);
+        $this->db->limit(1);
+        $data = $this->db->get()->result();
+        return !empty($data) ? $data : false;
     } 
     //listar Alumnos por docente
     public function listarAlumnos($idDocente){
