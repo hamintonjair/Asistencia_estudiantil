@@ -185,79 +185,129 @@ class DashboardModel extends CI_Model {
        
         return $this->db->get()->result();
     }
-    //obtener las nota publica de acuerdo a la peticion
+    //obtener las nota publica de acuerdo a la peticion (aislado por programa/jefe/curso y sin duplicados)
     public function obtenerNotas($idCurso){
         if($_SESSION['rol'] == 'Admin'){
             $this->db->select('*');
-            $this->db->from('notas ');
+            $this->db->from('notas');
             $this->db->where('tipo', 'admin');
             $this->db->where('docente', 'Admin');
+            $this->db->order_by('id', 'DESC');
+            return $this->db->get()->result();
         }
-        //para el jefe del programa
-        if($_SESSION['rol'] == 'Jefe' && $idCurso == 'Docente'){
-            $this->db->select('idMateria');
-            $this->db->from('docentes');
-            $this->db->where('id',$_SESSION['id']);
-            $this->db->where('estado', 1);
-            $resp = $this->db->get()->result();         
 
+        // Jefe de programa viendo notas de SUS docentes (sin duplicados y solo de su programa)
+        if($_SESSION['rol'] == 'Jefe' && $idCurso == 'Docente'){
+            $jefeId = intval($_SESSION['id']);
+            $jefeRow = $this->db->select('idMateria')
+                ->from('docentes')
+                ->where('id', $jefeId)
+                ->where('estado', 1)
+                ->limit(1)
+                ->get()
+                ->row();
+
+            if (empty($jefeRow) || empty($jefeRow->idMateria)) {
+                return array();
+            }
+
+            $idMateriaJefe = intval($jefeRow->idMateria);
+
+            $this->db->distinct();
             $this->db->select('n.*');
             $this->db->from('notas n');
-            $this->db->join('asignar_materias a', 'n.idDocente = a.idDocente', 'a.idMateria = '.$resp[0]->idMateria.'');
+            $this->db->join('asignar_materias a', 'n.idDocente = a.idDocente', 'inner');
+            $this->db->where('a.idMateria', $idMateriaJefe);
+            $this->db->where('a.estado', 'Asignado');
             $this->db->where('n.tipo', 'publica');
             $this->db->where('n.docente', 'Jefe');
+            $this->db->group_by('n.id');
+            $this->db->order_by('n.id', 'DESC');
+            return $this->db->get()->result();
         }
-        //para el jefe y que el id
-        if($_SESSION['rol'] == 'Jefe' && $idCurso == 'Admin'){ 
 
+        // Jefe de programa viendo notas de Administración
+        if($_SESSION['rol'] == 'Jefe' && $idCurso == 'Admin'){
             $this->db->select('*');
             $this->db->from('notas');
             $this->db->where('tipo', 'jefe');
             $this->db->where('docente', 'Jefe_');
+            $this->db->order_by('id', 'DESC');
+            return $this->db->get()->result();
         }
-        //para el docente y que el id sea numérico
-        if($_SESSION['rol'] == 'Docente' &&  is_numeric($idCurso)){
+
+        // Docente viendo notas públicas de un curso específico
+        if($_SESSION['rol'] == 'Docente' && is_numeric($idCurso)){
             $this->db->select('*');
             $this->db->from('notas');
-            $this->db->where('idCurso',$idCurso);
-            $this->db->where('tipo','publica');
-            // $this->db->where('idDocente != '.$_SESSION['id'].'');
-            // $this->db->or_where('idAlumno != '.$_SESSION['id'].'');
-
+            $this->db->where('idCurso', intval($idCurso));
+            $this->db->where('tipo', 'publica');
+            $this->db->order_by('id', 'DESC');
+            return $this->db->get()->result();
         }
-        //para el docente y que el id traiga jefe
-        if($_SESSION['rol'] == 'Docente' && $idCurso == 'Jefe'){
-            $this->db->select('idMateria');
-            $this->db->from('asignar_materias');
-            $this->db->where('idDocente',$_SESSION['id']);
-            $this->db->where('estado', 'Asignado');
-            $resp = $this->db->get()->result();         
 
-            $this->db->select('id');
-            $this->db->from('docentes');
-            $this->db->where('idMateria = '.$resp[0]->idMateria.'');
-            $this->db->where('estado', 1);
-            $resp = $this->db->get()->result();  
+        // Docente viendo notas públicas únicamente de SU(S) jefe(s) de programa
+        if($_SESSION['rol'] == 'Docente' && $idCurso == 'Jefe'){
+            $docenteId = intval($_SESSION['id']);
+            $asignaciones = $this->db->select('DISTINCT idMateria', FALSE)
+                ->from('asignar_materias')
+                ->where('idDocente', $docenteId)
+                ->where('estado', 'Asignado')
+                ->get()
+                ->result();
+
+            if (empty($asignaciones)) {
+                return array();
+            }
+
+            $materiasIds = array();
+            foreach ($asignaciones as $asig) {
+                if (!empty($asig->idMateria)) {
+                    $materiasIds[] = intval($asig->idMateria);
+                }
+            }
+            if (empty($materiasIds)) {
+                return array();
+            }
+
+            $jefes = $this->db->select('d.id')
+                ->from('docentes d')
+                ->join('usuarios u', 'u.idDocente = d.id', 'inner')
+                ->where('u.rol', 'Jefe')
+                ->where('d.estado', 1)
+                ->where_in('d.idMateria', $materiasIds)
+                ->get()
+                ->result();
+
+            if (empty($jefes)) {
+                return array();
+            }
+
+            $jefesIds = array();
+            foreach ($jefes as $j) {
+                $jefesIds[] = intval($j->id);
+            }
 
             $this->db->select('*');
-            $this->db->from('notas n');
-            $this->db->where('idDocente = '.$resp[0]->id.'');
+            $this->db->from('notas');
+            $this->db->where_in('idDocente', $jefesIds);
             $this->db->where('tipo', 'publica');
             $this->db->where('docente', 'Docente');
-
+            $this->db->order_by('id', 'DESC');
+            return $this->db->get()->result();
         }
-        //para el estudiante
-        if($_SESSION['rol'] == 'Estudiante'){
+
+        // Estudiante viendo notas públicas únicamente del curso seleccionado
+        if($_SESSION['rol'] == 'Estudiante' && is_numeric($idCurso)){
             $this->db->select('*');
             $this->db->from('notas');
-            $this->db->where('idCurso',$idCurso);
-            $this->db->where('tipo','publica');
-            // $this->db->where('idDocente != '.$_SESSION['id'].'');
-            // $this->db->or_where('idAlumno != '.$_SESSION['id'].'');
-
+            $this->db->where('idCurso', intval($idCurso));
+            $this->db->where('tipo', 'publica');
+            $this->db->order_by('id', 'DESC');
+            return $this->db->get()->result();
         }
-        return $this->db->get()->result();
 
+        return array();
     }
     //insertar nota
     public function setNotas($titulo,$contenido,$color,$tipo_nota,$dato,$id){
