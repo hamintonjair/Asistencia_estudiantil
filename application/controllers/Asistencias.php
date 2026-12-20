@@ -290,9 +290,17 @@ class Asistencias extends CI_Controller {
     //vista cursos
     public function asistenciasCursos() {
 
-        // Obtiene el ID del docente y el token desde la información almacenada en la cookie.
+        // Obtiene el ID del estudiante y verifica qué cursos tienen la asistencia habilitada
         $idEstudiante = $_SESSION['id'];
-        $data['Cursos'] = $this->DocentesModel->getProgramas($idEstudiante);
+        $cursos = $this->DocentesModel->getProgramas($idEstudiante);
+        if (is_array($cursos)) {
+            foreach ($cursos as $c) {
+                $c->habilitada = !empty($this->AsistenciasModel->getCursoHabilitado($c->id));
+            }
+        } else {
+            $cursos = array();
+        }
+        $data['Cursos'] = $cursos;
 
                 $data['docentes'] = $this->DashboardModel->contarDocentes();
                 $data['alumnos'] = $this->DashboardModel->contarAlumnos();
