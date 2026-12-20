@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="author" content="Jojama">
-    <meta name="theme-color" content="#206A5D">
+    <meta name="theme-color" content="#1e3a8a">
     <link rel="shortcut icon" href="<?php echo base_url(); ?>favico.ico">  
 
-  <title>Uniclaretiana | Administración</title>
+  <title>Control de Asistencia Estudiantil | Administración</title>
 
 
   <!-- <link rel="stylesheet" href="https://cdn/js.cloudflare.com/ajax/libs/fullcalendar/5.10.1/main.min.css"> -->
@@ -24,6 +24,8 @@
 
   <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/adminlte.min.css">
   <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/estylereal.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<?php echo base_url(); ?>assets/dist/css/asistencia-theme.css?v=20261219">
   <!-- <link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/datatable.min.css"> -->
 
 
@@ -36,10 +38,13 @@
   <!-- Navbar -->
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <!-- Left navbar links -->
-    <ul class="navbar-nav">
+    <ul class="navbar-nav align-items-center">
       <li class="nav-item">
         <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
-      </li>     
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <span class="navbar-app-title ml-2">Control de Asistencia Estudiantil</span>
+      </li>
     </ul>
     <!-- Right navbar links -->
     <?php
