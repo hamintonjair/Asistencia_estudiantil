@@ -5,9 +5,18 @@ class Asistencias extends CI_Controller {
 
     public function __construct(){
        
-        session_start();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         if(empty($_SESSION['activo'])){
-            echo '<script>window.location.href="/login"</script>';				
+            if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
+                header('Content-Type: application/json; charset=utf-8');
+                http_response_code(401);
+                echo json_encode(array('ok' => false, 'session_expired' => true));
+                exit;
+            }
+            header('Location: /login');
+            exit;
         }
         parent:: __construct();
         $this->load->model('DashboardModel');
@@ -359,10 +368,13 @@ class Asistencias extends CI_Controller {
     }
       //listar asistencias marcadas
       public function listar(){
-
-        $idDocente = $_SESSION['id'];
+        ob_start();
+        $idDocente = intval($_SESSION['id']);
         $idCurso = intval($this->input->get('idCurso'));
         $data = $this->AsistenciasModel->listarAsistencias($idDocente, $idCurso);
+        if (!is_array($data)) {
+            $data = array();
+        }
         for ($i=0; $i < count($data); $i++) {  
 
             if($data[$i]->asistencia == 'registrada'){
@@ -372,6 +384,7 @@ class Asistencias extends CI_Controller {
                 $data[$i]->estado = '<span class="badge badge-danger">ausente</span>';  
             }             
         }
+        while (ob_get_level() > 0) { ob_end_clean(); }
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode($data, JSON_UNESCAPED_UNICODE);
         die();

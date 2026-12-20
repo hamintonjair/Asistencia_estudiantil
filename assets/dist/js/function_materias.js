@@ -917,6 +917,7 @@ let dataTableAsistencias;
 document.addEventListener("DOMContentLoaded", function() {
         if (!$('#tableAsistencias').length) return;
         let base_url = '/';
+        $.fn.dataTable.ext.errMode = 'none';
         dataTableAsistencias = $('#tableAsistencias').DataTable({
             "language": { "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json" },
             dom: 'lBfrtip',
@@ -926,7 +927,12 @@ document.addEventListener("DOMContentLoaded", function() {
                     var sel = document.getElementById('filtroCursoAsistencia');
                     if (sel) d.idCurso = sel.value;
                 },
-                "dataSrc": ""
+                "dataSrc": "",
+                "error": function(xhr) {
+                    if (xhr && xhr.status === 401) {
+                        window.location.href = '/login';
+                    }
+                }
             },
             "columns": [
                 { "data": "id" },
