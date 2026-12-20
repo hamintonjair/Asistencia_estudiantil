@@ -67,7 +67,12 @@
     <div class="recover-card">
       <div class="text-center">
         <div class="brand-logo-wrap">
-          <img src="<?php echo base_url(); ?>assets/dist/img/logo.jpeg" alt="Logo Institucional">
+          <?php
+            $CI =& get_instance();
+            $CI->load->model('CorreoModel');
+            $logoLogin = $CI->CorreoModel->getLogoUrl();
+          ?>
+          <img src="<?php echo htmlspecialchars($logoLogin, ENT_QUOTES, 'UTF-8'); ?>" alt="Logo Institucional">
         </div>
         <h2 style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 6px;">Restaurar Contraseña</h2>
         <p style="font-size:13px;color:#64748b;margin-bottom:22px;">

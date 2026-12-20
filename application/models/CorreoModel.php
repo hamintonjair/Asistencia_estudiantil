@@ -29,6 +29,37 @@ class CorreoModel extends CI_Model
             PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
         $this->db->query($sql);
+
+        $sqlSys = "CREATE TABLE IF NOT EXISTS `configuracion_sistema` (
+            `id` INT(11) NOT NULL AUTO_INCREMENT,
+            `nombre_institucion` VARCHAR(150) NOT NULL DEFAULT 'Control de Asistencia Estudiantil',
+            `logo` LONGTEXT DEFAULT NULL,
+            `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (`id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
+        $this->db->query($sqlSys);
+    }
+
+    public function getLogoUrl()
+    {
+        $row = $this->db->where('id', 1)->get('configuracion_sistema')->row();
+        if ($row && !empty($row->logo) && strpos($row->logo, 'data:image/') === 0) {
+            return $row->logo;
+        }
+        return base_url() . 'assets/dist/img/logo.jpeg';
+    }
+
+    public function saveLogo($dataUri)
+    {
+        $row = $this->db->where('id', 1)->get('configuracion_sistema')->row();
+        if ($row) {
+            return $this->db->where('id', 1)->update('configuracion_sistema', array('logo' => $dataUri));
+        }
+        return $this->db->insert('configuracion_sistema', array(
+            'id' => 1,
+            'nombre_institucion' => 'Control de Asistencia Estudiantil',
+            'logo' => $dataUri,
+        ));
     }
 
     public function getCuentas()

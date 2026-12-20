@@ -598,3 +598,15 @@ CREATE TABLE IF NOT EXISTS `configuracion_correo` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- --------------------------------------------------------
+-- Tabla de configuración del sistema (logo persistente en BD)
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `configuracion_sistema` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre_institucion` varchar(150) NOT NULL DEFAULT 'Control de Asistencia Estudiantil',
+  `logo` longtext DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

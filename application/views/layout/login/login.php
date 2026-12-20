@@ -239,7 +239,12 @@
             <div class="login-brand-panel">
                 <div>
                     <div class="brand-logo-wrap">
-                        <img src="<?php echo base_url(); ?>assets/dist/img/logo.jpeg" alt="Logo Institucional">
+                        <?php
+                            $CI =& get_instance();
+                            $CI->load->model('CorreoModel');
+                            $logoLogin = $CI->CorreoModel->getLogoUrl();
+                        ?>
+                        <img src="<?php echo htmlspecialchars($logoLogin, ENT_QUOTES, 'UTF-8'); ?>" alt="Logo Institucional">
                     </div>
                     <div class="brand-pill">
                         <i class="fas fa-user-check"></i> Plataforma Académica

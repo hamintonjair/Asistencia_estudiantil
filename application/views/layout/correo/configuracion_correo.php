@@ -3,12 +3,12 @@
     <div class="container-fluid">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h1><i class="fas fa-envelope-open-text text-primary mr-2"></i>Configuración de Correo</h1>
+          <h1><i class="fas fa-cogs text-primary mr-2"></i>Configuración del Sistema</h1>
         </div>
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-right">
             <li class="breadcrumb-item"><a href="<?= base_url(); ?>dashboard/administracion">Dashboard</a></li>
-            <li class="breadcrumb-item active">Configuración de Correo</li>
+            <li class="breadcrumb-item active">Configuración</li>
           </ol>
         </div>
       </div>
@@ -17,6 +17,34 @@
 
   <section class="content">
     <div class="container-fluid">
+      <!-- Logo Institucional (Login y Sidebar) -->
+      <div class="card card-primary card-outline mb-4">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-image text-primary mr-2"></i>Logo Institucional (Login y Menú Lateral)</h3>
+        </div>
+        <div class="card-body">
+          <form id="frmLogoSistema" enctype="multipart/form-data">
+            <div class="row align-items-center">
+              <div class="col-md-4 text-center mb-3 mb-md-0">
+                <div class="p-3 bg-light border rounded d-inline-flex align-items-center justify-content-center" style="min-height:90px;min-width:200px;max-width:100%;">
+                  <img id="previewLogoActual" src="<?= htmlspecialchars($logo_actual, ENT_QUOTES, 'UTF-8'); ?>" alt="Logo actual" style="max-height:70px;max-width:220px;object-fit:contain;">
+                </div>
+                <div class="small text-muted mt-1">Vista previa actual (se guarda en la base de datos)</div>
+              </div>
+              <div class="col-md-8">
+                <div class="form-group mb-2">
+                  <label for="inputLogoFile">Seleccionar nuevo logo (PNG, JPG, WEBP — máx. 2 MB)</label>
+                  <input type="file" class="form-control-file" id="inputLogoFile" name="logo" accept="image/png,image/jpeg,image/webp,image/gif" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2" id="btnGuardarLogo">
+                  <i class="fas fa-upload mr-1"></i> Actualizar Logo
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
       <div class="alert alert-info">
         <i class="fas fa-info-circle mr-1"></i>
         <strong>Nota para servidores en la nube (Render Free):</strong> los puertos SMTP (25/465/587) están bloqueados. Recomendamos usar <strong>Brevo API (HTTPS)</strong> o <strong>Resend API (HTTPS)</strong> con un remitente verificado.
@@ -168,6 +196,37 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  var inputLogo = document.getElementById('inputLogoFile');
+  if (inputLogo) {
+    inputLogo.addEventListener('change', function() {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = document.getElementById('previewLogoActual');
+        if (img) img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  var frmLogo = document.getElementById('frmLogoSistema');
+  if (frmLogo) {
+    frmLogo.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('btnGuardarLogo');
+      btn.disabled = true;
+      fetch('<?= base_url(); ?>correo/guardarLogo', { method: 'POST', body: new FormData(this) })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          Swal.fire(res.status ? '¡Listo!' : 'Error', res.msg, res.status ? 'success' : 'error')
+            .then(function() { if (res.status) window.location.reload(); });
+        })
+        .catch(function() { Swal.fire('Error', 'No se pudo subir el logo.', 'error'); })
+        .finally(function() { btn.disabled = false; });
+    });
+  }
+
   var selProv = document.getElementById('cfg_proveedor');
   function toggleFields() {
     var v = selProv.value;

@@ -19,10 +19,40 @@ class Correo extends CI_Controller
     public function index()
     {
         $data['cuentas'] = $this->CorreoModel->getCuentas();
+        $data['logo_actual'] = $this->CorreoModel->getLogoUrl();
         $this->load->view('layout/template/header', $data);
         $this->load->view('layout/template/aside');
         $this->load->view('layout/correo/configuracion_correo', $data);
         $this->load->view('layout/template/footer');
+    }
+
+    public function guardarLogo()
+    {
+        ob_start();
+        if (empty($_FILES['logo']['tmp_name']) || $_FILES['logo']['error'] !== UPLOAD_ERR_OK) {
+            $res = array('status' => false, 'msg' => 'Selecciona una imagen válida para el logo.');
+        } elseif ($_FILES['logo']['size'] > 2 * 1024 * 1024) {
+            $res = array('status' => false, 'msg' => 'La imagen supera el tamaño máximo de 2 MB.');
+        } else {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mime = finfo_file($finfo, $_FILES['logo']['tmp_name']);
+            finfo_close($finfo);
+            $allowed = array('image/jpeg', 'image/png', 'image/webp', 'image/gif');
+            if (!in_array($mime, $allowed, true)) {
+                $res = array('status' => false, 'msg' => 'Formato no permitido. Usa PNG, JPG, WEBP o GIF.');
+            } else {
+                $bin = file_get_contents($_FILES['logo']['tmp_name']);
+                $dataUri = 'data:' . $mime . ';base64,' . base64_encode($bin);
+                $ok = $this->CorreoModel->saveLogo($dataUri);
+                $res = $ok
+                    ? array('status' => true, 'msg' => 'Logo actualizado correctamente en Login y Menú lateral.', 'logo' => $dataUri)
+                    : array('status' => false, 'msg' => 'No se pudo guardar el logo en la base de datos.');
+            }
+        }
+        while (ob_get_level() > 0) { ob_end_clean(); }
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($res, JSON_UNESCAPED_UNICODE);
+        die();
     }
 
     public function guardar()

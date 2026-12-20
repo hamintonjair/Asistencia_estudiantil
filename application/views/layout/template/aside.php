@@ -1,10 +1,15 @@
-<?php $curUri = strtolower(trim((string) uri_string(), '/')); ?>
+<?php
+  $curUri = strtolower(trim((string) uri_string(), '/'));
+  $CI =& get_instance();
+  $CI->load->model('CorreoModel');
+  $logoInstitucional = $CI->CorreoModel->getLogoUrl();
+?>
   <!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="<?php echo base_url(); ?>dashboard/administracion" class="brand-link">
       <div class="sidebar-logo-card">
-        <img src="<?php echo base_url(); ?>assets/dist/img/logo.jpeg" alt="Logo Institucional">
+        <img src="<?php echo htmlspecialchars($logoInstitucional, ENT_QUOTES, 'UTF-8'); ?>" alt="Logo Institucional">
       </div>
     </a>
 
@@ -63,8 +68,8 @@
           </li>
           <li class="nav-item">
             <a href="<?php echo base_url(); ?>configuracion/correo" class="nav-link <?php echo strpos($curUri, 'configuracion/correo') === 0 ? 'active' : ''; ?>">
-              <i class="nav-icon fas fa-envelope-open-text"></i>
-              <p>Configuración de Correo</p>
+              <i class="nav-icon fas fa-cogs"></i>
+              <p>Configuración</p>
             </a>
           </li>
           <?php }; ?>
