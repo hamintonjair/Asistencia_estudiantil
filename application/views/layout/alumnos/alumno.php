@@ -178,7 +178,10 @@
                                     <select class="form-control" id="idCurso" name="idCurso">
                                         <option selected="selected">Seleccionar..</option>
                                         <?php foreach ($curs as $row){ ?>
-                                        <option value="<?php echo $row->idCurso; ?>"><?php echo $row->curso; ?>
+                                        <option value="<?php echo $row->idCurso; ?>"
+                                            data-semestre="<?php echo isset($row->semestre) ? htmlspecialchars($row->semestre, ENT_QUOTES, 'UTF-8') : ''; ?>"
+                                            data-materia="<?php echo isset($row->idMateria) ? htmlspecialchars($row->idMateria, ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                            <?php echo $row->curso; ?>
                                         </option>
                                         <?php }; ?>
                                     </select>
@@ -313,3 +316,48 @@
         <div class="loading-spinner"></div>
     </div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var selSem = document.getElementById('semestre');
+    var selCur = document.getElementById('idCurso');
+    var selMat = document.getElementById('id_materia');
+    if (!selSem || !selCur) return;
+
+    selSem.addEventListener('change', function() {
+        var semVal = selSem.value;
+        var matched = [];
+        for (var i = 0; i < selCur.options.length; i++) {
+            var opt = selCur.options[i];
+            if (opt.value === 'Seleccionar..' || opt.value === '') {
+                opt.style.display = '';
+                continue;
+            }
+            var optSem = opt.getAttribute('data-semestre');
+            if (!semVal || semVal === 'Seleccionar..' || !optSem || optSem === semVal) {
+                opt.style.display = '';
+                if (semVal && semVal !== 'Seleccionar..' && optSem === semVal) {
+                    matched.push(opt);
+                }
+            } else {
+                opt.style.display = 'none';
+            }
+        }
+        if (matched.length === 1) {
+            selCur.value = matched[0].value;
+            var mat = matched[0].getAttribute('data-materia');
+            if (selMat && mat) selMat.value = mat;
+        } else {
+            selCur.value = 'Seleccionar..';
+        }
+    });
+
+    selCur.addEventListener('change', function() {
+        var opt = selCur.options[selCur.selectedIndex];
+        if (!opt) return;
+        var optSem = opt.getAttribute('data-semestre');
+        var optMat = opt.getAttribute('data-materia');
+        if (optSem && selSem) selSem.value = optSem;
+        if (optMat && selMat) selMat.value = optMat;
+    });
+});
+</script>

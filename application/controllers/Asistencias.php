@@ -238,9 +238,9 @@ class Asistencias extends CI_Controller {
     //accion marcar
     public function marcar() {
 
-        $lat = $this->input->post('lat');
-        $lng = $this->input->post('lng');
-        $cedula = $this->input->post('cedula');
+        $lat = floatval(str_replace(',', '.', trim((string) $this->input->post('lat'))));
+        $lng = floatval(str_replace(',', '.', trim((string) $this->input->post('lng'))));
+        $cedula = trim((string) $this->input->post('cedula'));
         $idDocente = $this->input->post('idDocente');
         $id = $_SESSION['id'];
         $idCurso = $this->input->post('idCurso');
@@ -250,41 +250,48 @@ class Asistencias extends CI_Controller {
         $fecha = date('Y-m-d');
         $coordenadas = $this->DashboardModel->getCoordenadas();
 
-        // Coordenadas de la ubicación deseada (Calle 23 11-11, Quibdó, Chocó, Colombia)
-        $lat_deseada = $coordenadas[0]->latitud;
-        $lng_deseada = $coordenadas[0]->longitud;
+        if (empty($coordenadas)) {
+            $msg = array('ok' => false, 'post' => 'El administrador aún no ha configurado las coordenadas del plantel.');
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode($msg, JSON_UNESCAPED_UNICODE);
+            die();
+        }
 
-      //coordenada utch
-        // $lat_deseada = 5.681879262541283;
-        // $lng_deseada = -76.64704688313309;
-    
-        //direccion fucla
-        // $lat_deseada = 5.685391656357563;
-        // $lng_deseada = -76.66022005226155;
-        // Simplemente como ejemplo, aquí asumimos que la ubicación es válida si está cerca de la dirección deseada.
-        $distancia_maxima_aceptable = 0.01; // Ajusta esta distancia según tus necesidades
-    
-        $distancia = sqrt(($lat - $lat_deseada) ** 2 + ($lng - $lng_deseada) ** 2);
- 
-        if ($distancia <= $distancia_maxima_aceptable) {
+        $lat_deseada = floatval(str_replace(',', '.', trim((string) $coordenadas[0]->latitud)));
+        $lng_deseada = floatval(str_replace(',', '.', trim((string) $coordenadas[0]->longitud)));
+
+        // Distancia real en metros (fórmula Haversine)
+        $earthRadius = 6371000;
+        $dLat = deg2rad($lat - $lat_deseada);
+        $dLng = deg2rad($lng - $lng_deseada);
+        $a = sin($dLat / 2) * sin($dLat / 2) +
+             cos(deg2rad($lat_deseada)) * cos(deg2rad($lat)) *
+             sin($dLng / 2) * sin($dLng / 2);
+        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+        $distanciaMetros = $earthRadius * $c;
+
+        // Radio aceptable: 1500m (permite variación de geolocalización Wi-Fi en PC y móvil)
+        $distancia_maxima_metros = 1500;
+
+        if ($distanciaMetros <= $distancia_maxima_metros) {
 
             if($_SESSION['cedula'] == $cedula){
-                  // Aquí puedes realizar la operación para marcar la asistencia en la base de datos y guardar la fecha, nombre del estudiante, etc.          
                 $resp = $this->AsistenciasModel->setAsistencia($idDocente,$id,$idMateria,$idCurso,$semestre,$fecha);
 
                 if($resp){
-                    $msg = array('ok' => true, 'post' => 'Asistencia marcada con exito.');
+                    $msg = array('ok' => true, 'post' => 'Asistencia marcada con éxito.');
                 }else{
                     $msg = array('ok' => false, 'post' => 'Ya hay una asistencia registrada el día de hoy.');
                 }
             }else{
-                $msg = array('ok' => false, 'post' => 'No puedes marcar esta asistencia.');
+                $msg = array('ok' => false, 'post' => 'No puedes marcar la asistencia de otro estudiante.');
             }      
         } else {
-            $msg = array('ok' => false, 'post' => 'Solo puedes marcar asistencia dentro del plantel educativo.');
+            $distRedondeada = round($distanciaMetros);
+            $msg = array('ok' => false, 'post' => 'Solo puedes marcar asistencia dentro del plantel educativo (estás a ' . $distRedondeada . ' m del punto configurado).');
         }
+        header('Content-Type: application/json; charset=utf-8');
         echo json_encode($msg, JSON_UNESCAPED_UNICODE);
-        sleep(3); 
         die();
     }
     //vista cursos

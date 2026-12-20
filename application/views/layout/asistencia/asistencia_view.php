@@ -64,63 +64,52 @@
 document.querySelectorAll('.marcarAsistencia').forEach(button => {
     button.addEventListener('click', () => {
         if (navigator.geolocation) {
+            const row = button.closest('tr');
             navigator.geolocation.getCurrentPosition(position => {
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
                 const cedula = button.getAttribute('data-id');
-                const id = document.querySelector("#id").value;
-                const idDocente = document.querySelector("#idDocente").value;
-                const idMateria = document.querySelector("#idMateria").value;
-                const idCurso = document.querySelector("#idCurso").value;
-                const semestre = document.querySelector("#semestre").value;
+                const id = row.querySelector("input[id='id']").value;
+                const idDocente = row.querySelector("input[id='idDocente']").value;
+                const idMateria = row.querySelector("input[id='idMateria']").value;
+                const idCurso = row.querySelector("input[id='idCurso']").value;
+                const semestre = row.querySelector("input[id='semestre']").value;
                 let base_url = '/marcar/asistencia';
 
                 function showLoading() {
                     $('.loading-overlay').fadeIn();
                 }
 
-                // Función para ocultar el indicador de carga
                 function hideLoading() {
                     $('.loading-overlay').fadeOut();
                 }
                 showLoading();
 
-                // Enviar los datos al controlador mediante AJAX
                 const xhttp = new XMLHttpRequest();
                 xhttp.onreadystatechange = function() {
-                    if (this.readyState === 4 && this.status === 200) {
-
-                       const $resp = JSON.parse(this.responseText);
-                        if ($resp.ok == true) {
+                    if (this.readyState === 4) {
+                        hideLoading();
+                        if (this.status === 200) {
+                            const resp = JSON.parse(this.responseText);
                             Swal.fire({
                                 position: 'top-end',
-                                icon: 'success',
-                                title: $resp.post,
+                                icon: resp.ok ? 'success' : 'error',
+                                title: resp.post,
                                 showConfirmButton: false,
-                                timer: 2200
-                            })
-                            setTimeout(function() {
-                                hideLoading();
-                            }, 2000);
+                                timer: 3000
+                            });
                         } else {
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: $resp.post,
-                                showConfirmButton: false,
-                                timer: 2200
-                            })
-                            setTimeout(function() {
-                                hideLoading();
-                            }, 2000);
+                            Swal.fire('Error', 'No se pudo registrar la asistencia.', 'error');
                         }
                     }
                 };
                 xhttp.open('POST', base_url, true);
                 xhttp.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
-                xhttp.send('lat=' + lat + '&lng=' + lng +'&idDocente=' + idDocente + '&idMateria=' + idMateria +
-                    '&idCurso=' + idCurso + '&semestre=' + semestre + '&cedula=' + cedula  + '&id=' + id);
-            });
+                xhttp.send('lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&idDocente=' + encodeURIComponent(idDocente) + '&idMateria=' + encodeURIComponent(idMateria) +
+                    '&idCurso=' + encodeURIComponent(idCurso) + '&semestre=' + encodeURIComponent(semestre) + '&cedula=' + encodeURIComponent(cedula) + '&id=' + encodeURIComponent(id));
+            }, function() {
+                Swal.fire('Ubicación requerida', 'Debes permitir el acceso a la ubicación en tu navegador para marcar asistencia.', 'warning');
+            }, { enableHighAccuracy: true, timeout: 10000 });
         } else {
             Swal.fire({
                 position: 'top-end',

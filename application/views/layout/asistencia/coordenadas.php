@@ -29,10 +29,14 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mt-2">
                         <?php if($_SESSION['rol'] == "Admin"){ ?>
-                        <button type="submit" id="btnGuardarCoordenadas">Actualizar</button>
-
+                        <button type="button" id="btnDetectarUbicacion" class="btn btn-info mr-2">
+                            <i class="fas fa-crosshairs mr-1"></i> Usar mi ubicación actual
+                        </button>
+                        <button type="submit" id="btnGuardarCoordenadas" class="btn btn-primary">
+                            <i class="fas fa-save mr-1"></i> Actualizar
+                        </button>
                         <?php }; ?>
                     </div>
                 </fieldset>
@@ -66,6 +70,30 @@
 <script>
 // Espera a que el documento esté completamente cargado antes de agregar el evento clic.
 document.addEventListener("DOMContentLoaded", function() {
+
+    var btnDetectar = document.getElementById("btnDetectarUbicacion");
+    if (btnDetectar) {
+        btnDetectar.addEventListener("click", function() {
+            if (!navigator.geolocation) {
+                Swal.fire('Error', 'Tu navegador no soporta geolocalización.', 'error');
+                return;
+            }
+            btnDetectar.disabled = true;
+            navigator.geolocation.getCurrentPosition(
+                function(pos) {
+                    document.getElementById('latitud').value = pos.coords.latitude;
+                    document.getElementById('longitud').value = pos.coords.longitude;
+                    btnDetectar.disabled = false;
+                    Swal.fire({ position: 'top-end', icon: 'success', title: 'Ubicación detectada. Pulsa Actualizar para guardar.', showConfirmButton: false, timer: 2200 });
+                },
+                function() {
+                    btnDetectar.disabled = false;
+                    Swal.fire('Permiso denegado', 'Permite el acceso a la ubicación en tu navegador para detectar tus coordenadas.', 'warning');
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        });
+    }
 
     if (document.querySelector("#frmCoordenada")) {
             let frmCoordenada = document.querySelector("#frmCoordenada");
