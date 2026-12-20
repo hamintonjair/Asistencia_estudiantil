@@ -296,17 +296,11 @@ class DocentesModel extends CI_Model {
     }
  
     public function buscarEstudiantesPorDocente($idDocente) {
-
        $this->db->select('a.*');
        $this->db->from('alumnos a');
        $this->db->join('docentes d', 'a.idDocente = d.id');
-       $this->db->where('d.id', $idDocente);
+       $this->db->where('d.id', intval($idDocente));
        $query = $this->db->get()->result();
-    
-          if (!empty($query)) {
-             return $query;
-          } else {
-             return false;
-          }
+       return !empty($query) ? $query : array();
     }
 }

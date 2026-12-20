@@ -597,10 +597,11 @@ function buscarCedulaD() {
             ced: ced
         },
         success: function(resp) {
-
             let html = '';
-
-            resp.forEach(row => {
+            if (!Array.isArray(resp) || resp.length === 0) {
+                html = '<tr><td colspan="9" class="text-center text-muted py-4">Este docente aún no tiene estudiantes registrados.</td></tr>';
+            } else {
+                resp.forEach(row => {
                     html += `<tr>
                         <td>${row['id']}</td>
                         <td>${row['nombre']}</td>
@@ -610,13 +611,11 @@ function buscarCedulaD() {
                         <td>${row['direccion']}</td>
                         <td>${row['correo']}</td>
                         <td>${row['estado']}</td>         
-                        <td>${row['acciones']}</td>         
-
-                        </tr>`
-                }),
-
-                document.getElementById("tableAlumnosD").innerHTML = html;
-            // Configuración de DataTables
+                        <td>${row['acciones'] || ''}</td>         
+                    </tr>`;
+                });
+            }
+            document.getElementById("tableAlumnosD").innerHTML = html;
         }
     });
 }

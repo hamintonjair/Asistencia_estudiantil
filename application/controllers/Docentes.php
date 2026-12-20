@@ -179,8 +179,11 @@ class Docentes extends CI_Controller {
         $this->load->view('layout/template/footer');
 	}
     //buscar alumnos relacionado al id del curso del docente
-    public function buscarEstudiante($id){
+    public function buscarEstudiante($id = 0){
         $data = $this->DocentesModel->buscarEstudiantesPorDocente($id);
+        if (!is_array($data)) {
+            $data = array();
+        }
         for ($i=0; $i < count($data); $i++) {                 
             $data[$i]->estado = '<span class="badge badge-success">Activo</span>';
                 if( $_SESSION['rol'] == "Jefe"){
@@ -192,6 +195,7 @@ class Docentes extends CI_Controller {
                     </div>';
                  }
          }
+        header('Content-Type: application/json; charset=utf-8');
         echo json_encode($data, JSON_UNESCAPED_UNICODE);
         die();
     }
