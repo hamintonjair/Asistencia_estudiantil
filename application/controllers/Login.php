@@ -4,12 +4,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Login extends CI_Controller {
 
     public function __construct(){
-
-        session_start();
-        if(isset($_SESSION['activo'])){
-            echo '<script>window.location.href="/dashboard/administracion"</script>';				
-        }
         parent::__construct();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        $method = strtolower((string) $this->router->fetch_method());
+        if(isset($_SESSION['activo']) && !in_array($method, array('logout', 'logoinstitucion'), true)){
+            header('Location: /dashboard/administracion');
+            exit;
+        }
         $this->load->model('LoginModel');
         $this->load->model('DocentesModel');
     }
@@ -22,11 +25,35 @@ class Login extends CI_Controller {
 	{
 		$this->load->view('layout/login/olvide_contrasena');
 	}
+    public function logoInstitucion()
+    {
+        $this->load->model('CorreoModel');
+        $logo = $this->CorreoModel->getLogoUrl();
+        if (strpos($logo, 'data:image/') === 0 && preg_match('/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/', $logo, $m)) {
+            $bin = base64_decode($m[2]);
+            if ($bin !== false) {
+                while (ob_get_level() > 0) { ob_end_clean(); }
+                header('Content-Type: ' . $m[1]);
+                header('Cache-Control: public, max-age=3600');
+                echo $bin;
+                die();
+            }
+        }
+        $fallback = FCPATH . 'assets/dist/img/logo.jpeg';
+        if (file_exists($fallback)) {
+            while (ob_get_level() > 0) { ob_end_clean(); }
+            header('Content-Type: image/jpeg');
+            header('Cache-Control: public, max-age=3600');
+            readfile($fallback);
+            die();
+        }
+        show_404();
+    }
     public function validar(){
         
-        $rol = $this->input->post("perfil");
-        $email = $this->input->post("email");
-        $clave = $this->input->post("password");
+        $rol = trim((string) $this->input->post("perfil"));
+        $email = trim((string) $this->input->post("email"));
+        $clave = (string) $this->input->post("password");
         $pass = hash("SHA256", $clave);
 
         $data = $this->LoginModel->ValidarLogin($email,$rol);
